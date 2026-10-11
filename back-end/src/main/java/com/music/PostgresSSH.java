@@ -6,17 +6,18 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
+import org.springframework.beans.factory.annotation.Value;
+
 public class PostgresSSH {
 
     public static void main(String[] args) throws SQLException {
 
-        int lport = 5432;
+        int lport = 5433; // Local port to forward to the remote database
         String rhost = "starbug.cs.rit.edu";
         int rport = 5432;
         String user = System.getenv("DB_USERNAME"); //change to your username
         String password = System.getenv("DB_PASSWORD"); //change to your password
         String databaseName = System.getenv("DB_NAME"); //change to your database name
-
         String driverName = "org.postgresql.Driver";
         Connection conn = null;
         Session session = null;
