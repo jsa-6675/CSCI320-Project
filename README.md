@@ -3,6 +3,7 @@
 ### Jodley Angrand - jsa6675
 ### Andrew Lerch - atl3255
 ### Zac Valdes - zv5881
+### Anjali Vallabhaneni - ajv6262
 
 ## How to run:
 
