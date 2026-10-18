@@ -1,5 +1,9 @@
 package com.music.persistance;
 
-public class songRepo {
-    
+import com.music.entity.Song;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface songRepo extends JpaRepository<Song, Long> {
 }
