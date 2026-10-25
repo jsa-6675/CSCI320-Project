@@ -53,4 +53,16 @@ public class Song {
     public LocalDate getSongReleaseDate() {
         return songReleaseDate;
     }
+
+    public void setSongName(String songName){
+        this.songName = songName;
+    }
+
+    public void setLength(LocalTime length){
+
+    }
+
+    public void setSongReleaseDate(LocalDate songReleaseDate){
+        this.songReleaseDate = songReleaseDate;
+    }
 }
