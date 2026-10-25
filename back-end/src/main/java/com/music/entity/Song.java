@@ -14,7 +14,7 @@ import java.time.LocalTime;
 @Table(name = "song")
 public class Song {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(nullable = false, name = "songid")
     private Long songId;
     
@@ -59,7 +59,7 @@ public class Song {
     }
 
     public void setLength(LocalTime length){
-
+        this.length = length;
     }
 
     public void setSongReleaseDate(LocalDate songReleaseDate){
