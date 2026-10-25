@@ -1,5 +1,6 @@
 package com.music.service;
 
+import java.lang.classfile.ClassFile.Option;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,14 +25,14 @@ public class artistService {
         return artistRepository.findAll();
     }
 
-    public Artist getArtist(long id){
+    public Optional<Artist> getArtist(long id){
         return artistRepository.findArtistById(id);
     }
 
     @Transactional
-    public Artist deleteArtist(Long id){
-        Artist artist = artistRepository.findArtistById(id);
-        if(artist == null){
+    public Optional<Artist> deleteArtist(Long id){
+        Optional<Artist> artist = artistRepository.findArtistById(id);
+        if(artist.isEmpty()){
             throw new IllegalStateException("artist not found: "+ id);
         }
         artistRepository.deleteArtist(id);

@@ -2,6 +2,7 @@ package com.music.controller;
 
 import java.io.IOException;
 import java.util.Map;
+import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.List;
@@ -45,7 +46,7 @@ public class artistController {
     }
 
     @GetMapping("/{id}")
-    public Artist getArtist(@PathVariable("id") long id) {
+    public Optional<Artist> getArtist(@PathVariable("id") long id) {
         return artistService.getArtist(id);
     }
 
@@ -55,7 +56,7 @@ public class artistController {
     }
 
     @DeleteMapping("/{id}")
-    public Artist deleteArtist(@PathVariable("id") long id){
+    public Optional<Artist> deleteArtist(@PathVariable("id") long id){
         return artistService.deleteArtist(id);
     }
 }
