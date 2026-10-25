@@ -1,9 +1,12 @@
 package com.music.service;
 
 import java.util.List;
+import java.util.Optional;
+
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.music.entity.Artist;
 import com.music.persistance.artistRepo;
@@ -17,5 +20,25 @@ public class artistService {
         this.artistRepository = artistRepository;
     }
 
-    public List<Artist> getArtist() { return this.artistRepository.findAll(); }
+    public List<Artist> getArtists() {
+        return artistRepository.findAll();
+    }
+
+    public Artist getArtist(long id){
+        return artistRepository.findArtistById(id);
+    }
+
+    @Transactional
+    public Artist deleteArtist(Long id){
+        Artist artist = artistRepository.findArtistById(id);
+        if(artist == null){
+            throw new IllegalStateException("artist not found: "+ id);
+        }
+        artistRepository.deleteArtist(id);
+        return artist;
+    }
+
+    public Artist addArtist(Artist artist){
+        return artistRepository.save(artist);
+    }
 }

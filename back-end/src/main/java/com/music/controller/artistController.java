@@ -11,6 +11,7 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CookieValue;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,12 +26,11 @@ import org.springframework.http.ResponseEntity;
 
 import com.music.entity.Artist;
 import com.music.service.artistService;
-// import com.music.controller.artistController;
 
 
 
 @RestController
-@RequestMapping (path = "api/artist")
+@RequestMapping (path = "/artist")
 public class artistController {
     private final artistService artistService;
     
@@ -39,22 +39,23 @@ public class artistController {
         this.artistService = artistService;
     }
 
-    // @GetMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE)
-    // public ResponseEntity<Artist> get(@PathVariable long id) {
-    //     Need need = cupboardService.getNeed(id);
-    //     if (need == null) {
-    //         return ResponseEntity.notFound().build();
-    //     }
-    //     return ResponseEntity.ok(need);
-    // }
-
-    @GetMapping(produces = APPLICATION_JSON_VALUE)
-    public ResponseEntity<List<Artist>> list(@RequestParam(required = false) String name) {
-        List<Artist> needs = artistService.getArtist();
-        System.out.println(needs.size());
-        return ResponseEntity.ok(needs);
+    @GetMapping
+    public List<Artist> getArtist() {
+        return artistService.getArtists();
     }
-    
-    // @GetMapping (path = "allStudents")
-    // public List<Artist> getAllStudents() { return this.artistService.getArtist(); }
+
+    @GetMapping("/{id}")
+    public Artist getArtist(@PathVariable("id") long id) {
+        return artistService.getArtist(id);
+    }
+
+    @PostMapping
+    public Artist addArtist(@RequestBody Artist artist){
+        return artistService.addArtist(artist);
+    }
+
+    @DeleteMapping("/{id}")
+    public Artist deleteArtist(@PathVariable("id") long id){
+        return artistService.deleteArtist(id);
+    }
 }

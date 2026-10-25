@@ -11,19 +11,15 @@ import jakarta.persistence.Table;
 @Table(name="artist")
 public class Artist {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(nullable=false, name="artistid")
-    long artistID;
+    Long artistId;
     
     @Column(nullable=false, name="artistname")
     String artistName;
 
-    public Artist(long artistID, String artistName){
-        this.artistID = artistID;
-        this.artistName = artistName;
-    }
-    
-    public Artist(String artistName){
+    public Artist(Long artistID, String artistName){
+        this.artistId = artistID;
         this.artistName = artistName;
     }
 
@@ -31,6 +27,8 @@ public class Artist {
 
     }
 
-    public long getID() { return this.artistID; }
+    public Long getID() { return this.artistId; }
     public String getArtistName() { return this.artistName; }
+
+    public void setArtistName(String name){ this.artistName = name; }
 }

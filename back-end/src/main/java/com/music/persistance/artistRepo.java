@@ -9,16 +9,13 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
 public interface artistRepo extends JpaRepository<Artist, Long>{
-    @Query("SELECT a FROM Artist a")
-    List<Artist> findArtists();
+    @Query("SELECT a FROM Artist a WHERE a.artistId = ?1")
+    Artist findArtistById(long id);
 
-    @Query("Select a FROM Artist a WHERE a.artistID = ?1")
-    Artist findArtistByID(long id);
-
-    @Query("Select a FROM Artist a WHERE a.artistName = ?1")
+    @Query("SELECT a FROM Artist a WHERE a.artistName = ?1")
     Artist findArtistByName(String name);
 
-    @Modifying 
-    @Query("DELETE FROM Artist a WHERE a.artistID = ?1")
-    Artist deleteArtist(long id);
+    @Modifying
+    @Query("DELETE FROM Artist a WHERE a.artistId = ?1")
+    void deleteArtist(long id);
 }
