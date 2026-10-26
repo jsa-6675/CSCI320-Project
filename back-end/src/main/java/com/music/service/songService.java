@@ -43,4 +43,8 @@ public class songService {
     public Song findSongByName(String name){
         return songRepo.findSongByName(name);
     }
+
+    public Song updateSong(Song song){
+        return songRepo.save(song);
+    }
 }
