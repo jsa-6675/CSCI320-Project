@@ -28,11 +28,21 @@ public class genreService {
     public Genre getGenre(long id){
         Optional<Genre> genre = genreRepo.findById(id);
         if(genre.isEmpty()){
-            throw new IllegalStateException("song not found: "+ id);
+            throw new IllegalStateException("genre not found: "+ id);
         }else{
             return genre.get();
         }
         
+    }
+
+    public Genre searchGenre(String name){
+        Optional<Genre> genre = Optional.of(genreRepo.findGenreByName(name));
+        if(genre.isEmpty()){
+            throw new IllegalStateException("genre not found: "+ name);
+        }else{
+            System.out.println(genre.get());
+            return genre.get();
+        }
     }
 
     @Transactional 
@@ -51,13 +61,5 @@ public class genreService {
             throw new IllegalStateException("genre name not given");
         }
         return genreRepo.save(genre);
-    }
-
-    public Genre searchGenre(String name){
-        Optional<Genre> genre = Optional.of(genreRepo.findGenreByName(name));
-        if(genre.isEmpty()){
-            throw new IllegalStateException("genre not found");
-        }
-        return genre.get();
     }
 }

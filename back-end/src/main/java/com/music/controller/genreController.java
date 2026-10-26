@@ -49,6 +49,7 @@ public class genreController {
 
     @GetMapping("/search/{name}")
     public Genre searchGenre(@PathVariable("name") String name){
+        System.out.println(name);
         return genreService.searchGenre(name);
     }
 
