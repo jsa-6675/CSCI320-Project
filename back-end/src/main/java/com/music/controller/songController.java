@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -43,5 +44,10 @@ public class songController {
     @DeleteMapping("/{id}")
     public Song deleteSong(@PathVariable("id") long id){
         return SongService.deleteSong(id);
+    }
+
+    @GetMapping("/search")
+    public Song findSongByName(@RequestParam("name") String name){
+            return SongService.findSongByName(name);
     }
 }
