@@ -46,4 +46,10 @@ public class genreController {
     public Genre deleteGenre(@PathVariable("id") long id){
         return genreService.deleteGenre(id);
     } 
+
+    @GetMapping("/search/{name}")
+    public Genre searchGenre(@PathVariable("name") String name){
+        return genreService.searchGenre(name);
+    }
+
 }

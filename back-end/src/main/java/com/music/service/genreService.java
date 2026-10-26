@@ -52,4 +52,12 @@ public class genreService {
         }
         return genreRepo.save(genre);
     }
+
+    public Genre searchGenre(String name){
+        Optional<Genre> genre = Optional.of(genreRepo.findGenreByName(name));
+        if(genre.isEmpty()){
+            throw new IllegalStateException("genre not found");
+        }
+        return genre.get();
+    }
 }
