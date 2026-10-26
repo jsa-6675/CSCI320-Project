@@ -18,5 +18,5 @@ public interface genreRepo extends JpaRepository<Genre,Long>{
 
     @Modifying 
     @Query("DELETE FROM Genre g WHERE g.genreId = ?1")
-    void deleteGenre(long genreId);     
+    void deleteGenre(long genreId);       
 }

@@ -25,24 +25,32 @@ public class genreService {
         return genreRepo.findAll();
     }
 
-    public Optional<Genre> getGenre(long id){
+    public Genre getGenre(long id){
         Optional<Genre> genre = genreRepo.findById(id);
         if(genre.isEmpty()){
             throw new IllegalStateException("song not found: "+ id);
         }else{
-            return genre;
+            return genre.get();
         }
         
     }
 
     @Transactional 
-    public Optional<Genre> deleteGenre(Long id){
+    public Genre deleteGenre(Long id){
         Optional<Genre> genre = genreRepo.findById(id);
         if(genre.isEmpty()){
-            throw new IllegalStateException("song not found: "+ id);
+            throw new IllegalStateException("genre not found: "+ id);
         }else{
             genreRepo.delete(genre.get());
-            return genre;
+            return genre.get();
         }   
+    }
+
+    @Transactional
+    public Genre addGenre(Genre genre){
+        if(genre.getGenreName().isEmpty() || genre.getGenreName().isBlank()){
+            throw new IllegalStateException("genre name not given");
+        }
+        return genreRepo.save(new Genre());
     }
 }

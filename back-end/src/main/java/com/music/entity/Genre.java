@@ -1,5 +1,7 @@
 package com.music.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,9 +13,11 @@ import jakarta.persistence.Table;
 public class Genre {
     @Id 
     @GeneratedValue
-    @Column(nullable = false, name = "genereid")
+    @JsonProperty("genreId")
+    @Column(nullable = false, name = "genreid")
     private long genreId;
 
+    @JsonProperty("genreName")
     @Column(nullable = false, name = "genrename")
     private String genreName;
 
