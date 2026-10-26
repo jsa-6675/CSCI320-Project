@@ -46,11 +46,10 @@ public class genreService {
         }   
     }
 
-    @Transactional
     public Genre addGenre(Genre genre){
         if(genre.getGenreName().isEmpty() || genre.getGenreName().isBlank()){
             throw new IllegalStateException("genre name not given");
         }
-        return genreRepo.save(new Genre());
+        return genreRepo.save(genre);
     }
 }
