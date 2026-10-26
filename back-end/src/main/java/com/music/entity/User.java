@@ -1,5 +1,7 @@
 package com.music.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -27,7 +29,7 @@ public class User{
     @Column(nullable = false, name = "username")
     private String username;
 
-    @Column(nullable = false, name = "lastaccessdate")
+    @Column(nullable = false, name = "lastaccesseddate")
     private LocalDate lastAccessDate;
 
     @Column(nullable = false , name = "createdate")
@@ -48,5 +50,34 @@ public class User{
         this.lastAccessDate = lastAccessDate;
         this.createDate = createDate;
         this.userPassword = userPassword;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public LocalDate getLastAccessDate() {
+        return lastAccessDate;
+    }
+
+    public LocalDate getCreateDate() {
+        return createDate;
+    }
+
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    public String getUserPassword() {
+        return userPassword;
     }
 }
