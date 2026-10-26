@@ -41,4 +41,10 @@ public class userService {
         return userRepo.save(u);
     }
 
+    public User findUserByEmail(String email){
+        return userRepo.findUserbyEmail(email);
+    }
+
+    
+
 }

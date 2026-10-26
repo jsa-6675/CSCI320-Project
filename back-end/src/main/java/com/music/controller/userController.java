@@ -42,6 +42,11 @@ public class userController {
         return userService.addUser(user);
     }
 
+    @GetMapping("/email/{email}")
+    public User findUserByEmail(@PathVariable("email") String email){
+        return userService.findUserByEmail(email);
+    }
+
 }
 
  

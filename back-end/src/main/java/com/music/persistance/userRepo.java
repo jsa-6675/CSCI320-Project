@@ -16,6 +16,9 @@ public interface userRepo extends JpaRepository<User, Long>{
     @Query("DELETE FROM User u where u.userId =?1")
     void deleteUser(long id);
 
+    @Query("SELECT u from User u WHERE u.email =?1")
+    User findUserbyEmail(String email);
+
 }
     
 
