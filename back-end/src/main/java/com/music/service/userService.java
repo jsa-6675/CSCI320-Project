@@ -1,8 +1,12 @@
 package com.music.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import com.music.persistance.userRepo;
+
+import jakarta.transaction.Transactional;
+
 import com.music.entity.User;
 import java.util.List;
 
@@ -19,5 +23,22 @@ public class userService {
         return userRepo.findAll();
     }
      
+    public User getUser(Long id){
+        return userRepo.findUserbyId(id);
+    }
+
+    @Transactional 
+    public User deletUser(Long id){
+       User u = userRepo.findUserbyId(id);
+       if(u ==  null){
+            throw new IllegalStateException("User not found:" + id);
+       }
+       userRepo.deleteUser(id);
+       return u;
+    }
+
+    public User addUser( User u){
+        return userRepo.save(u);
+    }
 
 }

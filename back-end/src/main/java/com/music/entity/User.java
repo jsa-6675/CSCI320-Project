@@ -38,11 +38,14 @@ public class User{
     @Column(nullable = false , name = "userpassword")
     private String userPassword;
 
+    @Column(nullable = false, name = "email")
+    private String email;
+
     protected User() {
     }
 
     public User(Long userId, String firstName, String lastName, String username,
-        LocalDate lastAccessDate, LocalDate createDate, String userPassword) {
+        LocalDate lastAccessDate, LocalDate createDate, String userPassword, String email) {
         this.userId = userId;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -50,6 +53,7 @@ public class User{
         this.lastAccessDate = lastAccessDate;
         this.createDate = createDate;
         this.userPassword = userPassword;
+        this.email = email;
     }
 
     public Long getUserId() {
@@ -76,8 +80,39 @@ public class User{
         return createDate;
     }
 
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     public String getUserPassword() {
         return userPassword;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void setLastAccessDate(LocalDate lastAccessDate) {
+        this.lastAccessDate = lastAccessDate;
+    }
+
+    public void setCreateDate(LocalDate createDate) {
+        this.createDate = createDate;
+    }
+
+    public void setUserPassword(String userPassword) {
+        this.userPassword = userPassword;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 }
