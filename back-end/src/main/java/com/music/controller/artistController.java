@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -58,5 +59,15 @@ public class artistController {
     @DeleteMapping("/{id}")
     public Optional<Artist> deleteArtist(@PathVariable("id") long id){
         return artistService.deleteArtist(id);
+    }
+
+    @GetMapping("/search")
+    public List<Artist> findArtistByName(@RequestParam("name") String name){
+        return artistService.findArtistByName(name);
+    }
+
+    @PutMapping
+    public Artist updateArtist(@RequestBody Artist artist){
+        return(artistService.updateArtist(artist));
     }
 }

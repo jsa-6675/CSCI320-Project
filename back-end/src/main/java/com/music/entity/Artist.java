@@ -31,4 +31,5 @@ public class Artist {
     public String getArtistName() { return this.artistName; }
 
     public void setArtistName(String name){ this.artistName = name; }
+    public void setID(Long id) { this.artistId = id; }
 }

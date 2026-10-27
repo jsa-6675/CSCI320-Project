@@ -1,6 +1,5 @@
 package com.music.service;
 
-import java.lang.classfile.ClassFile.Option;
 import java.util.List;
 import java.util.Optional;
 
@@ -40,6 +39,14 @@ public class artistService {
     }
 
     public Artist addArtist(Artist artist){
+        return artistRepository.save(artist);
+    }
+
+    public List<Artist> findArtistByName(String name){
+        return artistRepository.findArtistsWithName(name);
+    }
+
+    public Artist updateArtist(Artist artist){
         return artistRepository.save(artist);
     }
 }

@@ -12,6 +12,9 @@ public interface artistRepo extends JpaRepository<Artist, Long>{
     @Query("SELECT a FROM Artist a WHERE a.artistId = ?1")
     Optional<Artist> findArtistById(long id);
 
+    @Query("SELECT a FROM Artist a WHERE LOWER(a.artistName) LIKE LOWER(CONCAT('%', ?1, '%'))")
+    List<Artist> findArtistsWithName(String name);
+    
     @Query("SELECT a FROM Artist a WHERE a.artistName = ?1")
     Optional<Artist> findArtistByName(String name);
 
