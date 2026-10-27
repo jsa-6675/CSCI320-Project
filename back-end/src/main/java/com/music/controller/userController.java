@@ -53,6 +53,11 @@ public class userController {
         return(userService.updateUser(user));
     }
 
+    @GetMapping("/username/{username}")
+    public User findUserByUsername(@PathVariable("username") String username){
+        return userService.findUserByUsername(username);
+    }
+
 }
 
  

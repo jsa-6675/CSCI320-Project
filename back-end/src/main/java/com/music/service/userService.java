@@ -50,5 +50,7 @@ public class userService {
     }
 
     
-
+    public User findUserByUsername(String username){
+        return userRepo.findUserByUsername(username);
+    }
 }

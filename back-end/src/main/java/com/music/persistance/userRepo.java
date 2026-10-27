@@ -19,6 +19,9 @@ public interface userRepo extends JpaRepository<User, Long>{
     @Query("SELECT u from User u WHERE u.email =?1")
     User findUserbyEmail(String email);
 
+    @Query("SELECT u from User u WHERE u.username =?1")
+    User findUserByUsername(String username);
+
 }
     
 
