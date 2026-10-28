@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.music.entity.Genre;
+import com.music.entity.Song;
 import com.music.service.genreService;
 
 @RestController 
@@ -49,8 +50,12 @@ public class genreController {
 
     @GetMapping("/search/{name}")
     public Genre searchGenre(@PathVariable("name") String name){
-        System.out.println(name);
         return genreService.searchGenre(name);
+    }
+
+    @GetMapping("/songs/{id}")
+    public List<Song> getSongsInGenre(@PathVariable("id") Long id){
+        return genreService.getSongOfGenre(id);
     }
 
 }

@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.music.entity.Genre;
+import com.music.entity.Song;
 import com.music.persistance.genreRepo;
 
 import jakarta.transaction.Transactional;
@@ -61,5 +62,12 @@ public class genreService {
             throw new IllegalStateException("genre name not given");
         }
         return genreRepo.save(genre);
+    }
+
+    public List<Song> getSongOfGenre(Long id){
+        if(genreRepo.findById(id).isEmpty()){
+            throw new IllegalStateException("genre not found: "+ id);
+        }
+        return genreRepo.getSongsInGenre(id);
     }
 }
