@@ -1,5 +1,8 @@
+import java.beans.beancontext.BeanContext;
 import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
 import java.util.Scanner;
+import 
 
 public class musicApp {
     private static final String BASE_URL = "http://localhost:8080";
@@ -17,17 +20,17 @@ public class musicApp {
 
             String choice = scanner.nextLine();
 
-
-        }
-    }
-
-    private static void Login(HttpClient client){
-        System.out.println("Enter Username: ");
-        String username = scanner.nextline();
-        try {
-            if(username != null || username == ""){
-                HttpClient
+            if(choice.equalsto("1")){
+                System.out.println("Enter Username:");
+                String username = scanner.nextLine();
+                System.out.println("Enter Password:");
+                String password = scanner.nextLine();
             }
         }
     }
+
+    // public login(String username, String password){
+    //     HttpRequest request = BASE_URL + "/login"
+    // }
+    
 }

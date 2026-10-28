@@ -53,4 +53,23 @@ public class userService {
     public User findUserByUsername(String username){
         return userRepo.findUserByUsername(username);
     }
+
+    public boolean login(String username, String password){
+        if(username == null || password == null){ 
+            return false;
+        }
+        String storedPassword = userRepo.findPasswordByUsername(username);
+
+        if(storedPassword == null){
+            return false;
+        }
+
+        if (password.equals(storedPassword)){
+            return true;
+        }
+        else{
+            return false;
+        }
+
+    }
 }
