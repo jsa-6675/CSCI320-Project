@@ -8,6 +8,8 @@ import com.music.persistance.userRepo;
 import jakarta.transaction.Transactional;
 
 import com.music.entity.User;
+
+import java.time.LocalDate;
 import java.util.List;
 
 @Service 
@@ -54,22 +56,21 @@ public class userService {
         return userRepo.findUserByUsername(username);
     }
 
-    public boolean login(String username, String password){
-        if(username == null || password == null){ 
-            return false;
-        }
-        String storedPassword = userRepo.findPasswordByUsername(username);
-
-        if(storedPassword == null){
+    @Transactional
+    public boolean login(String username, String password) {
+        if (username == null || password == null) {
             return false;
         }
 
-        if (password.equals(storedPassword)){
-            return true;
-        }
-        else{
+        User user = userRepo.findUserByUsername(username);
+
+        if (user == null || !password.equals(user.getUserPassword())) {
             return false;
         }
 
+        user.setLastAccessDate(LocalDate.now());
+        userRepo.save(user);
+
+        return true;
     }
 }
