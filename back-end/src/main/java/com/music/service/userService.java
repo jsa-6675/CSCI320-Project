@@ -49,5 +49,25 @@ public class userService {
     }
 
     
+    public User findUserByUsername(String username){
+        return userRepo.findUserByUsername(username);
+    }
 
+    @Transactional
+    public boolean login(String username, String password) {
+        if (username == null || password == null) {
+            return false;
+        }
+
+        User user = userRepo.findUserByUsername(username);
+
+        if (user == null || !password.equals(user.getUserPassword())) {
+            return false;
+        }
+
+        user.setLastAccessDate(LocalDate.now());
+        userRepo.save(user);
+
+        return true;
+    }
 }

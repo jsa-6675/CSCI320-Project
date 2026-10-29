@@ -47,8 +47,8 @@ public class songController {
         return SongService.deleteSong(id);
     }
 
-    @GetMapping("/search")
-    public Song findSongByName(@RequestParam("name") String name){
+    @GetMapping("/search/{name}")
+    public Song findSongByName(@PathVariable ("name") String name){
         return SongService.findSongByName(name);
     }
 

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.music.entity.User;
@@ -52,6 +53,16 @@ public class userController {
     public User updateUser(@RequestBody User user){
         return(userService.updateUser(user));
     }
+
+    @GetMapping("/username/{username}")
+    public User findUserByUsername(@PathVariable("username") String username){
+        return userService.findUserByUsername(username);
+    }
+
+   @PostMapping("/login")
+   public boolean login(@RequestParam("username") String username, @RequestParam("password") String password){
+        return userService.login(username, password);
+   }
 
 }
 
