@@ -8,8 +8,10 @@ import org.springframework.stereotype.Service;
 
 import com.music.entity.Album;
 import com.music.entity.Genre;
+import com.music.entity.Song;
 import com.music.persistance.albumRepo;
 import com.music.persistance.genreRepo;
+import com.music.persistance.songRepo;
 
 import jakarta.transaction.Transactional;
 
@@ -18,11 +20,13 @@ public class albumService {
     
     private final albumRepo albumRepo;
     private final genreRepo genreRepo;
+    private final songRepo songRepo;
 
     @Autowired 
-    public albumService(albumRepo albumRepo, genreRepo genreRepo){
+    public albumService(albumRepo albumRepo, genreRepo genreRepo, songRepo songRepo){
         this.albumRepo = albumRepo;
         this.genreRepo = genreRepo;
+        this.songRepo = songRepo;
     }
 
     public List<Album> getAll() {
@@ -89,4 +93,40 @@ public class albumService {
         albumRepo.deleteGenreFromAlbum(genreId, albumId);
         return genre.get();
     }
+
+    // Song on Album
+
+    public List<Song> getSongsOnALbum(Long id){
+        if(albumRepo.findById(id).isEmpty()){
+            throw new IllegalStateException("album not found: "+ id);
+        }
+        return albumRepo.getSongsOnAlbum(id);
+    }
+
+    @Transactional 
+    public Song addSongsToAlbum(Long albumId, Long songId){
+        Optional<Album> album = albumRepo.findById(albumId);
+        Optional<Song> song = songRepo.findById(songId);
+        if(album.isEmpty()){
+            throw new IllegalStateException("album not found: "+ albumId);
+        }else if(song.isEmpty()){
+            throw new IllegalStateException("song not found: "+ songId);
+        }
+        albumRepo.addSongToAlbum(albumId, songId);
+        return song.get();
+    }
+
+    @Transactional 
+    public Song removeSongFromAlbum(Long albumId, Long songId){
+        Optional<Album> album = albumRepo.findById(albumId);
+        Optional<Song> song = songRepo.findById(songId);
+        if(album.isEmpty()){
+            throw new IllegalStateException("album not found: "+ albumId);
+        }else if(song.isEmpty()){
+            throw new IllegalStateException("song not found: "+ songId);
+        }
+        albumRepo.deleteSongFromAlbum(albumId, songId);
+        return song.get();
+    }
+
 }

@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.music.entity.Album;
 import com.music.entity.Genre;
+import com.music.entity.Song;
 import com.music.service.albumService;
 
 @RestController 
@@ -71,6 +72,23 @@ public class albumController {
     @DeleteMapping("/genre/delete/{albumId}/{genreId}")
     public Genre removeGenrefromAlbum(@PathVariable("albumId") Long albumId, @PathVariable("genreId")Long genreId){
         return albumService.removeGenreFromAlbum(genreId, albumId);
+    }
+
+    // Song On Album
+
+    @GetMapping("/song/{id}")
+    public List<Song> getSongsOnAlbum(@PathVariable("id") Long id){
+        return albumService.getSongsOnALbum(id);
+    }
+
+    @PostMapping("/song/add/{albumId}/{songId}")
+    public Song addSongToAlbum(@PathVariable("songId") Long songId, @PathVariable("albumId")Long albumId){
+        return albumService.addSongsToAlbum(albumId, songId);
+    }
+
+    @DeleteMapping("/song/delete/{albumId}/{songId}")
+    public Song removeSongFromAlbum(@PathVariable("songId") Long songId, @PathVariable("albumId")Long albumId){
+        return albumService.removeSongFromAlbum(albumId, songId);
     }
 }
 
