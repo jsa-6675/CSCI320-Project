@@ -168,6 +168,7 @@ public class userService {
         }
         userRepo.deleteRatedSong(userId, songId);
         return song.get();
+    }
     
     public User findUserByUsername(String username){
         return userRepo.findUserByUsername(username);
