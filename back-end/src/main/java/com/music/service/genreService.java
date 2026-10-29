@@ -6,8 +6,10 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.music.entity.Album;
 import com.music.entity.Genre;
 import com.music.entity.Song;
+import com.music.persistance.albumRepo;
 import com.music.persistance.genreRepo;
 import com.music.persistance.songRepo;
 
@@ -18,13 +20,13 @@ public class genreService {
     
     private final genreRepo genreRepo;
     private final songRepo songRepo;
-    //private final albumRepo albumRepo;
+    private final albumRepo albumRepo;
 
     @Autowired 
-    public genreService(genreRepo genreRepo, songRepo songRepo){
+    public genreService(genreRepo genreRepo, songRepo songRepo, albumRepo albumRepo){
         this.genreRepo = genreRepo;
         this.songRepo = songRepo;
-        //this.albumRepo = albumRepo;
+        this.albumRepo = albumRepo;
     }
 
     public List<Genre> getGenres(){
@@ -104,5 +106,40 @@ public class genreService {
         }
         genreRepo.deleteSongFromGenre(genreId, songId);
         return song.get();
+    }
+
+    // AlbumHasGenre
+
+    public List<Album> getAlbumOfGenre(Long id){
+        if(genreRepo.findById(id).isEmpty()){
+            throw new IllegalStateException("genre not found: "+ id);
+        }
+        return genreRepo.getAlbumsInGenre(id);
+    }
+
+    @Transactional 
+    public Album addAlbumToGenre(Long genreId, Long albumId){
+        Optional<Genre> genre = genreRepo.findById(genreId);
+        Optional<Album> album = albumRepo.findById(albumId);
+        if(genre.isEmpty()){
+            throw new IllegalStateException("genre not found: "+ genreId);
+        }else if(album.isEmpty()){
+            throw new IllegalStateException("album not found: "+ albumId);
+        }
+        genreRepo.addAlbumToGenre(genreId, albumId);
+        return album.get();
+    }
+
+    @Transactional 
+    public Album removeAlbumFromGenre(Long genreId, Long albumId){
+        Optional<Genre> genre = genreRepo.findById(genreId);
+        Optional<Album> album = albumRepo.findById(albumId);
+        if(genre.isEmpty()){
+            throw new IllegalStateException("genre not found: "+ genreId);
+        }else if(album.isEmpty()){
+            throw new IllegalStateException("album not found: "+ albumId);
+        }
+        genreRepo.deleteSongFromGenre(genreId, albumId);
+        return album.get();
     }
 }

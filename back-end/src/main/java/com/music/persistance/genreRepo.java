@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import com.music.entity.Album;
 import com.music.entity.Genre;
 import com.music.entity.Song;
 
@@ -38,4 +39,15 @@ public interface genreRepo extends JpaRepository<Genre,Long>{
     void deleteSongFromGenre(long genreId, long songId);
 
     // Genre Has Album
+
+    @Query(value="SELECT a.* FROM Album a INNER JOIN AlbumHasGenre ag ON a.albumId = ag.albumId INNER JOIN Genre g ON ag.genreId = g.genreId WHERE ag.genreId = ?1;", nativeQuery=true)
+    List<Album> getAlbumsInGenre(long albumId);
+
+    @Modifying
+    @Query(value = "INSERT INTO AlbumHasGenre (genreId, AlbumId) VALUES (?1, ?2)", nativeQuery=true)
+    void addAlbumToGenre(long genreId, long albumId);
+
+    @Modifying 
+    @Query(value = "DELETE FROM AlbumHasGenre ag WHERE ag.genreId = ?1 AND ag.albumId = ?2", nativeQuery=true)
+    void deleteAlbumFromGenre(long genreId, long albumId);
 }
