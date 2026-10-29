@@ -85,7 +85,7 @@ public class userController {
         return userService.addListenedSong(userId, songId);
     }
 
-    @DeleteMapping("/song/delete/{userId}/{songId}")
+    @DeleteMapping("/song/listens/{userId}/{songId}")
     public Song deleteListenedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
         return userService.deleteListenedSong(userId, songId);
     }
@@ -96,15 +96,15 @@ public class userController {
         return userService.getRatedSongs(id);
     }
 
-    // @PostMapping("/song/add/{userId}/{songId}/{rating}")
-    // public Song addRatedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId, @PathVariable("rating") Short rating){
-    //     return userService.addRatedSong(userId, songId, rating);
-    // }
+    @PostMapping("/song/add/{userId}/{songId}/{rating}")
+    public Song addRatedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId, @PathVariable("rating") Long rating){
+        return userService.addRatedSong(userId, songId, rating.shortValue());
+    }
 
-    // @DeleteMapping("/song/delete/{userId}/{songId}")
-    // public Song deleteRatedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
-    //     return userService.deleteRatedSong(userId, songId);
-    // }
+    @DeleteMapping("/song/rates/{userId}/{songId}")
+    public Song deleteRatedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
+        return userService.deleteRatedSong(userId, songId);
+    }
 }
 
  

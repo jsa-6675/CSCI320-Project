@@ -67,12 +67,12 @@ public interface userRepo extends JpaRepository<User, Long>{
     """, nativeQuery = true)
     List<Rates> getRatedSongs(long userId);
 
-    // @Modifying
-    // @Query(value = "INSERT INTO ListensTo (userId, songId, listenDate) VALUES (?1, ?2, ?3)", nativeQuery=true)
-    // void addListenedSong(long userId, long songId, LocalDate listenDate);
+    @Modifying
+    @Query(value = "INSERT INTO Rates (userId, songId, rating) VALUES (?1, ?2, ?3)", nativeQuery=true)
+    void addRatedSong(long userId, long songId, short rating);
 
-    // @Modifying 
-    // @Query(value = "DELETE FROM ListensTo l WHERE l.userId = ?1 AND l.songId = ?2", nativeQuery=true)
-    // void deleteListenedSong(long userId, long songId);
+    @Modifying 
+    @Query(value = "DELETE FROM Rates l WHERE l.userId = ?1 AND l.songId = ?2", nativeQuery=true)
+    void deleteRatedSong(long userId, long songId);
 }
     

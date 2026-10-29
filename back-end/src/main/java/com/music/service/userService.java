@@ -135,31 +135,31 @@ public class userService {
         return userRepo.getRatedSongs(id);
     }
 
-    // @Transactional 
-    // public Song addListenedSong(Long userId, Long songId, short rating){
-    //     Optional<User> user = userRepo.findById(userId);
-    //     Optional<Song> song = songRepo.findById(songId);
-    //     if(user.isEmpty()){
-    //         throw new IllegalStateException("user not found: "+ userId);
-    //     }else if(song.isEmpty()){
-    //         throw new IllegalStateException("song not found: "+ songId);
-    //     }else if(rating > 5 || rating < 1){
-    //         throw new IllegalStateException("rating '" + rating + "' not between 1-5");
-    //     }
-    //     userRepo.addListenedSong(userId, songId, rating);
-    //     return song.get();
-    // }
+    @Transactional 
+    public Song addRatedSong(Long userId, Long songId, Short rating){
+        Optional<User> user = userRepo.findById(userId);
+        Optional<Song> song = songRepo.findById(songId);
+        if(user.isEmpty()){
+            throw new IllegalStateException("user not found: "+ userId);
+        }else if(song.isEmpty()){
+            throw new IllegalStateException("song not found: "+ songId);
+        }else if(rating > 5 || rating < 1){
+            throw new IllegalStateException("rating '" + rating + "' not between 1-5");
+        }
+        userRepo.addRatedSong(userId, songId, rating);
+        return song.get();
+    }
 
-    // @Transactional 
-    // public Song deleteListenedSong(Long userId, Long songId){
-    //     Optional<User> user = userRepo.findById(userId);
-    //     Optional<Song> song = songRepo.findById(songId);
-    //     if(user.isEmpty()){
-    //         throw new IllegalStateException("user not found: "+ userId);
-    //     }else if(song.isEmpty()){
-    //         throw new IllegalStateException("song not found: "+ songId);
-    //     }
-    //     userRepo.deleteListenedSong(userId, songId);
-    //     return song.get();
-    // }
+    @Transactional 
+    public Song deleteRatedSong(Long userId, Long songId){
+        Optional<User> user = userRepo.findById(userId);
+        Optional<Song> song = songRepo.findById(songId);
+        if(user.isEmpty()){
+            throw new IllegalStateException("user not found: "+ userId);
+        }else if(song.isEmpty()){
+            throw new IllegalStateException("song not found: "+ songId);
+        }
+        userRepo.deleteRatedSong(userId, songId);
+        return song.get();
+    }
 }
