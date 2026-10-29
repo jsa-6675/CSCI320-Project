@@ -1,5 +1,6 @@
 package com.music.persistance;
 import com.music.entity.Artist;
+import com.music.entity.Song;
 
 import java.util.List;
 import java.util.Optional;
@@ -21,4 +22,8 @@ public interface artistRepo extends JpaRepository<Artist, Long>{
     @Modifying
     @Query("DELETE FROM Artist a WHERE a.artistId = ?1")
     void deleteArtist(long id);
+
+    // Artist Has Songs
+    @Query(value="SELECT s.* FROM Song s INNER JOIN CreateSong sha ON s.songId = sha.songId INNER JOIN Artist a ON sha.artistId = a.artistId WHERE sha.artistId = ?1;", nativeQuery=true)
+    List<Song> getSongsOfArtist(long artistId);
 }
