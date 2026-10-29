@@ -25,7 +25,6 @@ public interface songRepo extends JpaRepository<Song, Long> {
 
     // Song Has Genre
     
-    // Genre Has Song
     @Query(value="SELECT g.* FROM Genre g INNER JOIN SongHasGenre sg ON g.genreId = sg.genreId INNER JOIN Song s ON sg.songId = s.songId WHERE sg.songId = ?1;", nativeQuery=true)
     List<Genre> getGenresOfSong(long songId);
 
