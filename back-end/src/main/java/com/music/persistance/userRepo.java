@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import com.music.entity.Rates;
 import com.music.entity.Song;
 import com.music.entity.User;
 
@@ -38,7 +39,7 @@ public interface userRepo extends JpaRepository<User, Long>{
 
 
     // Listens
-    @Query(value="SELECT s.* FROM Song s INNER JOIN listensto l ON s.songId = l.songId INNER JOIN AppUser a ON l.userId = a.userId WHERE l.userId = ?1;", nativeQuery=true)
+    @Query(value="SELECT s.* FROM Song s INNER JOIN ListensTo l ON s.songId = l.songId INNER JOIN AppUser a ON l.userId = a.userId WHERE l.userId = ?1;", nativeQuery=true)
     List<Song> getListenedSongs(long userId);
 
     @Modifying
@@ -48,6 +49,23 @@ public interface userRepo extends JpaRepository<User, Long>{
     @Modifying 
     @Query(value = "DELETE FROM ListensTo l WHERE l.userId = ?1 AND l.songId = ?2", nativeQuery=true)
     void deleteListenedSong(long userId, long songId);
+
+    // Rates
+    @Query(value = """
+    SELECT r.userid AS "userId",
+           r.songid AS "songId",
+           r.rating AS "rating"
+    FROM rates r
+    WHERE r.userid = ?1
+    """, nativeQuery = true)
+    List<Rates> getRatedSongs(long userId);
+
+    // @Modifying
+    // @Query(value = "INSERT INTO ListensTo (userId, songId, listenDate) VALUES (?1, ?2, ?3)", nativeQuery=true)
+    // void addListenedSong(long userId, long songId, LocalDate listenDate);
+
+    // @Modifying 
+    // @Query(value = "DELETE FROM ListensTo l WHERE l.userId = ?1 AND l.songId = ?2", nativeQuery=true)
+    // void deleteListenedSong(long userId, long songId);
 }
     
-

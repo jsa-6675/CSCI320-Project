@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.music.entity.Song;
 import com.music.entity.User;
+import com.music.entity.Rates;
 import com.music.service.userService;
 
 @RestController 
@@ -73,7 +74,7 @@ public class userController {
     }
 
     // ListensTo
-    @GetMapping("/song/{id}")
+    @GetMapping("/song/listens/{id}")
     public List<Song> getListenedSongs(@PathVariable("id") Long id){
         return userService.getListenedSongs(id);
     }
@@ -88,20 +89,20 @@ public class userController {
         return userService.deleteListenedSong(userId, songId);
     }
 
-    // // Rates
-    // @GetMapping("/song/{id}")
-    // public List<Song> getListenedSongs(@PathVariable("id") Long id){
-    //     return userService.getListenedSongs(id);
-    // }
+    // Rates
+    @GetMapping("/song/rates/{id}")
+    public List<Rates> getRatedSongs(@PathVariable("id") Long id){
+        return userService.getRatedSongs(id);
+    }
 
     // @PostMapping("/song/add/{userId}/{songId}/{rating}")
-    // public Song addListenedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId, @PathVariable("rating") Short rating){
-    //     return userService.addListenedSong(userId, songId, rating);
+    // public Song addRatedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId, @PathVariable("rating") Short rating){
+    //     return userService.addRatedSong(userId, songId, rating);
     // }
 
     // @DeleteMapping("/song/delete/{userId}/{songId}")
-    // public Song deleteListenedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
-    //     return userService.deleteListenedSong(userId, songId);
+    // public Song deleteRatedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
+    //     return userService.deleteRatedSong(userId, songId);
     // }
 }
 

@@ -10,6 +10,7 @@ import com.music.persistance.userRepo;
 import jakarta.transaction.Transactional;
 
 import com.music.entity.Genre;
+import com.music.entity.Rates;
 import com.music.entity.Song;
 import com.music.entity.User;
 
@@ -126,12 +127,12 @@ public class userService {
         return song.get();
     }
 
-    // public List<Song> getListenedSongs(Long id){
-    //     if(userRepo.findById(id).isEmpty()){
-    //         throw new IllegalStateException("user not found: "+ id);
-    //     }
-    //     return userRepo.getListenedSongs(id);
-    // }
+    public List<Rates> getRatedSongs(Long id){
+        if(userRepo.findById(id).isEmpty()){
+            throw new IllegalStateException("user not found: "+ id);
+        }
+        return userRepo.getRatedSongs(id);
+    }
 
     // @Transactional 
     // public Song addListenedSong(Long userId, Long songId, short rating){
