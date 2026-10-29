@@ -26,4 +26,6 @@ public interface artistRepo extends JpaRepository<Artist, Long>{
     // Artist Has Songs
     @Query(value="SELECT s.* FROM Song s INNER JOIN CreateSong sha ON s.songId = sha.songId INNER JOIN Artist a ON sha.artistId = a.artistId WHERE sha.artistId = ?1;", nativeQuery=true)
     List<Song> getSongsOfArtist(long artistId);
+
+    //TODO: Add getAlbumsOfArtist once Album is implemented
 }
