@@ -53,6 +53,10 @@ public class userController {
         return(userService.updateUser(user));
     }
 
+    @GetMapping("/user/{id}")
+    public List<User> getUsersFollowingUser(@PathVariable("id") Long id){
+        return userService.getUsersFollowingUser(id);
+    }
 }
 
  

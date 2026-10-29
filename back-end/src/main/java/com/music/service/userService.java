@@ -7,6 +7,7 @@ import com.music.persistance.userRepo;
 
 import jakarta.transaction.Transactional;
 
+import com.music.entity.Song;
 import com.music.entity.User;
 import java.util.List;
 
@@ -46,9 +47,14 @@ public class userService {
     }
 
     public User updateUser(User user){
-        return  userRepo.save(user);
+        return userRepo.save(user);
     }
 
-    
+    public List<User> getUsersFollowingUser(Long id){
+        if(userRepo.findById(id).isEmpty()){
+            throw new IllegalStateException("user not found: "+ id);
+        }
+        return userRepo.getUsersFollowingUser(id);
+    }
 
 }
