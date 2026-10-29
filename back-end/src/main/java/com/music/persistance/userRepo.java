@@ -1,10 +1,17 @@
 package com.music.persistance;
 
+import java.time.LocalDate;
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
+import com.music.entity.ListensTo;
+import com.music.entity.Rates;
+import com.music.entity.Song;
 import com.music.entity.User;
 
 
@@ -20,6 +27,57 @@ public interface userRepo extends JpaRepository<User, Long>{
     @Query("SELECT u from User u WHERE u.email =?1")
     User findUserbyEmail(String email);
 
+    @Query("SELECT u FROM User u WHERE LOWER(u.email) LIKE LOWER(CONCAT('%', ?1, '%'))")
+    List<User> findUserEmailsContaining(String name);
+
+    //Follows
+    @Query(value="SELECT u2.* FROM AppUser u2 INNER JOIN Follows f ON u2.userId = f.followerId INNER JOIN AppUser u1 ON f.followedId = u1.userId WHERE f.followedId = ?1;", nativeQuery=true)
+    List<User> getUsersFollowingUser(long followedId);
+
+    @Modifying
+    @Query(value = "INSERT INTO Follows (followedId, followerId) VALUES (?1, ?2)", nativeQuery=true)
+    void addFollower(long followedId, long followerId);
+
+    @Modifying 
+    @Query(value = "DELETE FROM Follows f WHERE f.followedId = ?1 AND f.followerId = ?2", nativeQuery=true)
+    void deleteFollower(long followedId, long followerId);
+
+
+    // Listens
+    @Query(value = """
+        SELECT l.userid AS "userId",
+            l.songid AS "songId",
+            l.listendate AS "listendate"
+        FROM ListensTo l
+        WHERE l.userid = ?1
+        """, nativeQuery = true)
+    List<ListensTo> getListenedSongs(long userId);    
+
+    @Modifying
+    @Query(value = "INSERT INTO ListensTo (userId, songId, listenDate) VALUES (?1, ?2, ?3)", nativeQuery=true)
+    void addListenedSong(long userId, long songId, LocalDate listenDate);
+
+    @Modifying 
+    @Query(value = "DELETE FROM ListensTo l WHERE l.userId = ?1 AND l.songId = ?2", nativeQuery=true)
+    void deleteListenedSong(long userId, long songId);
+
+    // Rates
+    @Query(value = """
+    SELECT r.userid AS "userId",
+           r.songid AS "songId",
+           r.rating AS "rating"
+    FROM Rates r
+    WHERE r.userid = ?1
+    """, nativeQuery = true)
+    List<Rates> getRatedSongs(long userId);
+
+    @Modifying
+    @Query(value = "INSERT INTO Rates (userId, songId, rating) VALUES (?1, ?2, ?3)", nativeQuery=true)
+    void addRatedSong(long userId, long songId, short rating);
+
+    @Modifying 
+    @Query(value = "DELETE FROM Rates l WHERE l.userId = ?1 AND l.songId = ?2", nativeQuery=true)
+    void deleteRatedSong(long userId, long songId);
     @Query("SELECT u from User u WHERE u.username =?1")
     User findUserByUsername(String username);
 
@@ -29,4 +87,3 @@ public interface userRepo extends JpaRepository<User, Long>{
     
 }
     
-
