@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.music.entity.Artist;
+import com.music.entity.Song;
 import com.music.persistance.artistRepo;
 
 @Service 
@@ -48,5 +49,12 @@ public class artistService {
 
     public Artist updateArtist(Artist artist){
         return artistRepository.save(artist);
+    }
+
+    public List<Song> getSongOfArtist(Long id){
+        if(artistRepository.findById(id).isEmpty()){
+            throw new IllegalStateException("artist not found: "+ id);
+        }
+        return artistRepository.getSongsOfArtist(id);
     }
 }

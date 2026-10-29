@@ -27,6 +27,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 
 import com.music.entity.Artist;
+import com.music.entity.Song;
 import com.music.service.artistService;
 
 
@@ -69,5 +70,10 @@ public class artistController {
     @PutMapping
     public Artist updateArtist(@RequestBody Artist artist){
         return(artistService.updateArtist(artist));
+    }
+
+    @GetMapping("/song/{id}")
+    public List<Song> getSongsOfArtist(@PathVariable("id") Long id){
+        return artistService.getSongOfArtist(id);
     }
 }
