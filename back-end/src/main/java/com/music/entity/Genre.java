@@ -30,6 +30,8 @@ public class Genre {
         this.genreName = genreName;
     }
 
+    // Main Table stuff
+
     public Long getGenreId(){
         return genreId;
     }
