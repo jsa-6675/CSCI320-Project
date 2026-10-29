@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import com.music.entity.Album;
+import com.music.entity.Artist;
 import com.music.entity.Genre;
 import com.music.entity.Song;
 
@@ -49,5 +50,17 @@ public interface albumRepo extends JpaRepository<Album, Long>{
     @Modifying 
     @Query(value = "DELETE FROM SongOnALbum SOA WHERE SOA.albumId = ?1 AND SOA.songId = ?2", nativeQuery=true)
     void deleteSongFromAlbum(long albumId, long songId);
+
+    // Authors Album
+    @Query(value="SELECT ar.* FROM Artist ar INNER JOIN AuthorsAlbum aa ON ar.artistId = aa.artistId INNER JOIN Album al ON aa.albumId = al.albumId WHERE aa.albumId = ?1;", nativeQuery=true)
+    List<Artist> getArtistsOfAlbum(long albumId);
+
+    @Modifying
+    @Query(value = "INSERT INTO AuthorsAlbum (albumId, artistId) VALUES (?1, ?2)", nativeQuery=true)
+    void addArtistToAlbum(long albumId, long artistId);
+
+    @Modifying 
+    @Query(value = "DELETE FROM AuthorsAlbum aa WHERE aa.artistId = ?2 AND aa.albumId = ?1", nativeQuery=true)
+    void deleteArtistFromAlbum(long albumId, long artistId);
 
 }

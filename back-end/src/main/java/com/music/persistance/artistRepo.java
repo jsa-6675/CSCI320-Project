@@ -1,4 +1,5 @@
 package com.music.persistance;
+import com.music.entity.Album;
 import com.music.entity.Artist;
 import com.music.entity.Song;
 
@@ -28,4 +29,18 @@ public interface artistRepo extends JpaRepository<Artist, Long>{
     List<Song> getSongsOfArtist(long artistId);
 
     //TODO: Add getAlbumsOfArtist once Album is implemented
+
+    // AuthorsAlbum
+    
+    @Query(value="SELECT al.* FROM Album al INNER JOIN AuthorsAlbum aa ON al.albumId = aa.albumId INNER JOIN Artist ar ON aa.artistId = ar.artistId WHERE aa.artistId = ?1;", nativeQuery=true)
+    List<Album> getAlbumssOfArtist(long artistId);
+
+    @Modifying
+    @Query(value = "INSERT INTO AuthorsAlbum (albumId, artistId) VALUES (?1, ?2)", nativeQuery=true)
+    void addAlbumToArtist(long albumId, long artistId);
+
+    @Modifying 
+    @Query(value = "DELETE FROM AuthorsAlbum aa WHERE aa.artistId = ?2 AND aa.albumId = ?1", nativeQuery=true)
+    void deleteAlbumFromArtist(long albumId, long artistId);
+
 }
