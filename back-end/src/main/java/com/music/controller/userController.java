@@ -54,15 +54,37 @@ public class userController {
         return(userService.updateUser(user));
     }
 
+    // Follows
     @GetMapping("/user/{id}")
     public List<User> getUsersFollowingUser(@PathVariable("id") Long id){
         return userService.getUsersFollowingUser(id);
     }
 
+    @PostMapping("/user/add/{followedId}/{followerId}")
+    public User addFollower(@PathVariable("followedId") Long followedId, @PathVariable("followerId")Long followerId){
+        return userService.addFollower(followedId, followerId);
+    }
+
+    @DeleteMapping("/user/delete/{followedId}/{followerId}")
+    public User deleteFollower(@PathVariable("followedId") Long followedId, @PathVariable("followerId")Long followerId){
+        return userService.deleteFollower(followedId, followerId);
+    }
+
+    // ListensTo
     @GetMapping("/song/{id}")
     public List<Song> getListenedSongs(@PathVariable("id") Long id){
         return userService.getListenedSongs(id);
     }
+
+    // @PostMapping("/song/add/{userId}/{songId}")
+    // public Song addListenedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
+    //     return userService.addListenedSong(userId, songId);
+    // }
+
+    // @DeleteMapping("/song/delete/{userId}/{songId}")
+    // public Song deleteListenedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
+    //     return userService.deleteListenedSong(userId, songId);
+    // }
 }
 
  

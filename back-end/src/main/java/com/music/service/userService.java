@@ -3,21 +3,26 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import com.music.persistance.songRepo;
 import com.music.persistance.userRepo;
 
 import jakarta.transaction.Transactional;
 
+import com.music.entity.Genre;
 import com.music.entity.Song;
 import com.music.entity.User;
 import java.util.List;
+import java.util.Optional;
 
 @Service 
 public class userService {
     private final userRepo userRepo;
+    private final songRepo songRepo;
 
     @Autowired
-    public userService(userRepo userRepo){
+    public userService(userRepo userRepo, songRepo songRepo){
         this.userRepo = userRepo;
+        this.songRepo = songRepo;
     }
 
     public List<User> getUsers(){
@@ -57,10 +62,63 @@ public class userService {
         return userRepo.getUsersFollowingUser(id);
     }
 
+    @Transactional 
+    public User addFollower(Long followedId, Long followerId){
+        Optional<User> followed = userRepo.findById(followedId);
+        Optional<User> follower = userRepo.findById(followerId);
+        
+        if(followed.isEmpty()){
+            throw new IllegalStateException("user not found: "+ followedId);
+        }else if(follower.isEmpty()){
+            throw new IllegalStateException("user not found: "+ followerId);
+        }
+        userRepo.addFollower(followedId, followerId);
+        return follower.get();
+    }
+
+    @Transactional 
+    public User deleteFollower(Long followedId, Long followerId){
+        Optional<User> followed = userRepo.findById(followedId);
+        Optional<User> follower = userRepo.findById(followerId);
+        if(followed.isEmpty()){
+            throw new IllegalStateException("user not found: "+ followedId);
+        }else if(followed.isEmpty()){
+            throw new IllegalStateException("user not found: "+ followerId);
+        }
+        userRepo.deleteFollower(followedId, followerId);
+        return follower.get();
+    }
+
     public List<Song> getListenedSongs(Long id){
         if(userRepo.findById(id).isEmpty()){
             throw new IllegalStateException("user not found: "+ id);
         }
         return userRepo.getListenedSongs(id);
+    }
+
+    @Transactional 
+    public Song addListenedSong(Long userId, Long songId){
+        Optional<User> user = userRepo.findById(userId);
+        Optional<Song> song = songRepo.findById(songId);
+        if(user.isEmpty()){
+            throw new IllegalStateException("user not found: "+ userId);
+        }else if(song.isEmpty()){
+            throw new IllegalStateException("song not found: "+ songId);
+        }
+        userRepo.addListenedSong(userId, songId);
+        return song.get();
+    }
+
+    @Transactional 
+    public Song deleteListenedSong(Long userId, Long songId){
+        Optional<User> user = userRepo.findById(userId);
+        Optional<Song> song = songRepo.findById(songId);
+        if(user.isEmpty()){
+            throw new IllegalStateException("user not found: "+ userId);
+        }else if(song.isEmpty()){
+            throw new IllegalStateException("song not found: "+ songId);
+        }
+        userRepo.deleteListenedSong(userId, songId);
+        return song.get();
     }
 }

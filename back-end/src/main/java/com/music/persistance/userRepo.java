@@ -23,12 +23,30 @@ public interface userRepo extends JpaRepository<User, Long>{
     @Query("SELECT u from User u WHERE u.email =?1")
     User findUserbyEmail(String email);
 
-    // Genre Has Song
-    @Query(value="SELECT u2.* FROM AppUser u2 INNER JOIN follows f ON u2.userId = f.followerId INNER JOIN AppUser u1 ON f.followedId = u1.userId WHERE f.followedId = ?1;", nativeQuery=true)
+    //Follows
+    @Query(value="SELECT u2.* FROM AppUser u2 INNER JOIN Follows f ON u2.userId = f.followerId INNER JOIN AppUser u1 ON f.followedId = u1.userId WHERE f.followedId = ?1;", nativeQuery=true)
     List<User> getUsersFollowingUser(long followedId);
 
+    @Modifying
+    @Query(value = "INSERT INTO Follows (followedId, followerId) VALUES (?1, ?2)", nativeQuery=true)
+    void addFollower(long followedId, long followerId);
+
+    @Modifying 
+    @Query(value = "DELETE FROM Follows f WHERE f.followedId = ?1 AND f.followerId = ?2", nativeQuery=true)
+    void deleteFollower(long followedId, long followerId);
+
+
+    // Listens
     @Query(value="SELECT s.* FROM Song s INNER JOIN listensto l ON s.songId = l.songId INNER JOIN AppUser a ON l.userId = a.userId WHERE l.userId = ?1;", nativeQuery=true)
     List<Song> getListenedSongs(long userId);
+
+    @Modifying
+    @Query(value = "INSERT INTO ListensTo (userId, songId) VALUES (?1, ?2)", nativeQuery=true)
+    void addListenedSong(long userId, long songId);
+
+    @Modifying 
+    @Query(value = "DELETE FROM ListensTo l WHERE l.userId = ?1 AND l.songId = ?2", nativeQuery=true)
+    void deleteListenedSong(long userId, long songId);
 }
     
 
