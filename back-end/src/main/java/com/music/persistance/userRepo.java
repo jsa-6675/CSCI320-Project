@@ -26,6 +26,9 @@ public interface userRepo extends JpaRepository<User, Long>{
     @Query("SELECT u from User u WHERE u.email =?1")
     User findUserbyEmail(String email);
 
+    @Query("SELECT u FROM User u WHERE LOWER(u.email) LIKE LOWER(CONCAT('%', ?1, '%'))")
+    List<User> findUserEmailsContaining(String name);
+
     //Follows
     @Query(value="SELECT u2.* FROM AppUser u2 INNER JOIN Follows f ON u2.userId = f.followerId INNER JOIN AppUser u1 ON f.followedId = u1.userId WHERE f.followedId = ?1;", nativeQuery=true)
     List<User> getUsersFollowingUser(long followedId);

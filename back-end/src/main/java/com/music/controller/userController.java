@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.music.entity.Song;
@@ -34,12 +35,12 @@ public class userController {
     }
 
     @GetMapping("/{id}")
-    public User getUser(@PathVariable("id") long id){
+    public User getUser(@PathVariable("id") Long id){
         return userService.getUser(id);
     }
 
     @DeleteMapping("/{id}")
-    public User deleteUser(@PathVariable("id") long id){
+    public User deleteUser(@PathVariable("id") Long id){
         return userService.deletUser(id);
     }
 
@@ -51,6 +52,11 @@ public class userController {
     @GetMapping("/email/{email}")
     public User findUserByEmail(@PathVariable("email") String email){
         return userService.findUserByEmail(email);
+    }
+
+    @GetMapping("/search")
+    public List<User> findEmailContaining(@RequestParam("name") String email){
+        return userService.findEmailContaining(email);
     }
 
     @PutMapping
