@@ -1,5 +1,6 @@
 package com.music.persistance;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -41,8 +42,8 @@ public interface userRepo extends JpaRepository<User, Long>{
     List<Song> getListenedSongs(long userId);
 
     @Modifying
-    @Query(value = "INSERT INTO ListensTo (userId, songId) VALUES (?1, ?2)", nativeQuery=true)
-    void addListenedSong(long userId, long songId);
+    @Query(value = "INSERT INTO ListensTo (userId, songId, listenDate) VALUES (?1, ?2, ?3)", nativeQuery=true)
+    void addListenedSong(long userId, long songId, LocalDate listenDate);
 
     @Modifying 
     @Query(value = "DELETE FROM ListensTo l WHERE l.userId = ?1 AND l.songId = ?2", nativeQuery=true)

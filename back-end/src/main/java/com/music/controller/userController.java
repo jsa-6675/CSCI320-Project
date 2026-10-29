@@ -1,7 +1,9 @@
 package com.music.controller;
 
+import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.cglib.core.Local;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -76,9 +78,25 @@ public class userController {
         return userService.getListenedSongs(id);
     }
 
-    // @PostMapping("/song/add/{userId}/{songId}")
-    // public Song addListenedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
-    //     return userService.addListenedSong(userId, songId);
+    @PostMapping("/song/add/{userId}/{songId}")
+    public Song addListenedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
+        return userService.addListenedSong(userId, songId);
+    }
+
+    @DeleteMapping("/song/delete/{userId}/{songId}")
+    public Song deleteListenedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
+        return userService.deleteListenedSong(userId, songId);
+    }
+
+    // // Rates
+    // @GetMapping("/song/{id}")
+    // public List<Song> getListenedSongs(@PathVariable("id") Long id){
+    //     return userService.getListenedSongs(id);
+    // }
+
+    // @PostMapping("/song/add/{userId}/{songId}/{rating}")
+    // public Song addListenedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId, @PathVariable("rating") Short rating){
+    //     return userService.addListenedSong(userId, songId, rating);
     // }
 
     // @DeleteMapping("/song/delete/{userId}/{songId}")

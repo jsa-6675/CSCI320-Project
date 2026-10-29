@@ -1,5 +1,6 @@
 package com.music.service;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -11,6 +12,8 @@ import jakarta.transaction.Transactional;
 import com.music.entity.Genre;
 import com.music.entity.Song;
 import com.music.entity.User;
+
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -100,12 +103,13 @@ public class userService {
     public Song addListenedSong(Long userId, Long songId){
         Optional<User> user = userRepo.findById(userId);
         Optional<Song> song = songRepo.findById(songId);
+        LocalDate listenDate = LocalDate.now();
         if(user.isEmpty()){
             throw new IllegalStateException("user not found: "+ userId);
         }else if(song.isEmpty()){
             throw new IllegalStateException("song not found: "+ songId);
         }
-        userRepo.addListenedSong(userId, songId);
+        userRepo.addListenedSong(userId, songId, listenDate);
         return song.get();
     }
 
@@ -121,4 +125,39 @@ public class userService {
         userRepo.deleteListenedSong(userId, songId);
         return song.get();
     }
+
+    // public List<Song> getListenedSongs(Long id){
+    //     if(userRepo.findById(id).isEmpty()){
+    //         throw new IllegalStateException("user not found: "+ id);
+    //     }
+    //     return userRepo.getListenedSongs(id);
+    // }
+
+    // @Transactional 
+    // public Song addListenedSong(Long userId, Long songId, short rating){
+    //     Optional<User> user = userRepo.findById(userId);
+    //     Optional<Song> song = songRepo.findById(songId);
+    //     if(user.isEmpty()){
+    //         throw new IllegalStateException("user not found: "+ userId);
+    //     }else if(song.isEmpty()){
+    //         throw new IllegalStateException("song not found: "+ songId);
+    //     }else if(rating > 5 || rating < 1){
+    //         throw new IllegalStateException("rating '" + rating + "' not between 1-5");
+    //     }
+    //     userRepo.addListenedSong(userId, songId, rating);
+    //     return song.get();
+    // }
+
+    // @Transactional 
+    // public Song deleteListenedSong(Long userId, Long songId){
+    //     Optional<User> user = userRepo.findById(userId);
+    //     Optional<Song> song = songRepo.findById(songId);
+    //     if(user.isEmpty()){
+    //         throw new IllegalStateException("user not found: "+ userId);
+    //     }else if(song.isEmpty()){
+    //         throw new IllegalStateException("song not found: "+ songId);
+    //     }
+    //     userRepo.deleteListenedSong(userId, songId);
+    //     return song.get();
+    // }
 }
