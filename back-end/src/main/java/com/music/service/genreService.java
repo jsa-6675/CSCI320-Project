@@ -139,7 +139,7 @@ public class genreService {
         }else if(album.isEmpty()){
             throw new IllegalStateException("album not found: "+ albumId);
         }
-        genreRepo.deleteSongFromGenre(genreId, albumId);
+        genreRepo.deleteAlbumFromGenre(genreId, albumId);
         return album.get();
     }
 }

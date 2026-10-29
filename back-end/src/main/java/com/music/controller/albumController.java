@@ -14,6 +14,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.music.entity.Album;
+import com.music.entity.Artist;
+import com.music.entity.Genre;
+import com.music.entity.Song;
 import com.music.service.albumService;
 
 @RestController 
@@ -56,6 +59,55 @@ public class albumController {
         return(albumService.updateAlbum(album));
     }
 
+    // Album Has Genre
+    @GetMapping("/genre/{id}")
+    public List<Genre> getAlbumsInGenre(@PathVariable("id") Long id){
+        return albumService.getGenreOfAlbum(id);
+    }
+
+    @PostMapping("/genre/add/{albumId}/{genreId}")
+    public Genre addGenreToAlbum(@PathVariable("albumId") Long albumId, @PathVariable("genreId")Long genreId){
+        return albumService.addGenreToAlbum(genreId, albumId);
+    }
+
+    @DeleteMapping("/genre/delete/{albumId}/{genreId}")
+    public Genre removeGenrefromAlbum(@PathVariable("albumId") Long albumId, @PathVariable("genreId")Long genreId){
+        return albumService.removeGenreFromAlbum(genreId, albumId);
+    }
+
+    // Song On Album
+
+    @GetMapping("/song/{id}")
+    public List<Song> getSongsOnAlbum(@PathVariable("id") Long id){
+        return albumService.getSongsOnALbum(id);
+    }
+
+    @PostMapping("/song/add/{albumId}/{songId}")
+    public Song addSongToAlbum(@PathVariable("songId") Long songId, @PathVariable("albumId")Long albumId){
+        return albumService.addSongsToAlbum(albumId, songId);
+    }
+
+    @DeleteMapping("/song/delete/{albumId}/{songId}")
+    public Song removeSongFromAlbum(@PathVariable("songId") Long songId, @PathVariable("albumId")Long albumId){
+        return albumService.removeSongFromAlbum(albumId, songId);
+    }
+
+    // Authors Albums
+
+    @GetMapping("/artist/{id}")
+    public List<Artist> getArtistsOnAlbum(@PathVariable("id") Long id){
+        return albumService.getArtistsOfALbum(id);
+    }
+
+    @PostMapping("/artist/add/{albumId}/{artistId}")
+    public Artist addArtistToAlbum(@PathVariable("artistId") Long artistId, @PathVariable("albumId")Long albumId){
+        return albumService.addArtistToAlbum(albumId, artistId);
+    }
+
+    @DeleteMapping("/artist/delete/{albumId}/{artistId}")
+    public Artist removeArtistFromAlbum(@PathVariable("artistId") Long artistId, @PathVariable("albumId")Long albumId){
+        return albumService.removeArtistFromAlbum(albumId, artistId);
+    }
 }
 
  

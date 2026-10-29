@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import com.music.entity.Album;
 import com.music.entity.Genre;
 import com.music.entity.Song;
 
@@ -25,7 +26,6 @@ public interface songRepo extends JpaRepository<Song, Long> {
 
     // Song Has Genre
     
-    // Genre Has Song
     @Query(value="SELECT g.* FROM Genre g INNER JOIN SongHasGenre sg ON g.genreId = sg.genreId INNER JOIN Song s ON sg.songId = s.songId WHERE sg.songId = ?1;", nativeQuery=true)
     List<Genre> getGenresOfSong(long songId);
 
@@ -36,4 +36,18 @@ public interface songRepo extends JpaRepository<Song, Long> {
     @Modifying 
     @Query(value = "DELETE FROM SongHasGenre sg WHERE sg.genreId = ?1 AND sg.songId = ?2", nativeQuery=true)
     void deleteGenreFromSong(long genreId, long songId);
+
+    // Song On Album
+
+   @Query(value="SELECT a.* FROM Album a INNER JOIN SongOnAlbum SOA ON a.albumId = SOA.albumId INNER JOIN Song s ON SOA.songId = s.songId WHERE SOA.songId = ?1;", nativeQuery=true)
+    List<Album> getAlbumsWithSong(long songId);
+
+    @Modifying
+    @Query(value = "INSERT INTO SongOnAlbum (songId, albumId, trackNumber) SELECT ?2, ?1, COALESCE(MAX(trackNumber), 0) + 1 FROM SongOnAlbum WHERE albumId = ?1;", nativeQuery=true)
+    void addAlbumToSong(long albumId, long songId);
+
+    @Modifying 
+    @Query(value = "DELETE FROM SongOnALbum SOA WHERE SOA.albumId = ?1 AND SOA.songId = ?2", nativeQuery=true)
+    void deleteAlbumFromSong(long albumId, long songId);
+
 }

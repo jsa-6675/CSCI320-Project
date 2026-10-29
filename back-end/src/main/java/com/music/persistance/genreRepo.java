@@ -44,7 +44,7 @@ public interface genreRepo extends JpaRepository<Genre,Long>{
     List<Album> getAlbumsInGenre(long albumId);
 
     @Modifying
-    @Query(value = "INSERT INTO AlbumHasGenre (genreId, AlbumId) VALUES (?1, ?2)", nativeQuery=true)
+    @Query(value = "INSERT INTO AlbumHasGenre (genreId, albumId) VALUES (?1, ?2)", nativeQuery=true)
     void addAlbumToGenre(long genreId, long albumId);
 
     @Modifying 
