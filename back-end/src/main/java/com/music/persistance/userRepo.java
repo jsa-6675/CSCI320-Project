@@ -25,7 +25,10 @@ public interface userRepo extends JpaRepository<User, Long>{
 
     // Genre Has Song
     @Query(value="SELECT u2.* FROM AppUser u2 INNER JOIN follows f ON u2.userId = f.followerId INNER JOIN AppUser u1 ON f.followedId = u1.userId WHERE f.followedId = ?1;", nativeQuery=true)
-    List<User> getUsersFollowingUser(long genreId);
+    List<User> getUsersFollowingUser(long followedId);
+
+    @Query(value="SELECT s.* FROM Song s INNER JOIN listensto l ON s.songId = l.songId INNER JOIN AppUser a ON l.userId = a.userId WHERE l.userId = ?1;", nativeQuery=true)
+    List<Song> getListenedSongs(long userId);
 }
     
 

@@ -57,4 +57,10 @@ public class userService {
         return userRepo.getUsersFollowingUser(id);
     }
 
+    public List<Song> getListenedSongs(Long id){
+        if(userRepo.findById(id).isEmpty()){
+            throw new IllegalStateException("user not found: "+ id);
+        }
+        return userRepo.getListenedSongs(id);
+    }
 }
