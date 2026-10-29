@@ -8,17 +8,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.music.entity.Album;
 import com.music.entity.Artist;
 import com.music.entity.Song;
+import com.music.persistance.albumRepo;
 import com.music.persistance.artistRepo;
 
 @Service 
 public class artistService {
     private final artistRepo artistRepository;
+    private final albumRepo albumRepo;
 
     @Autowired 
-    public artistService(artistRepo artistRepository){
+    public artistService(artistRepo artistRepository, albumRepo albumRepo){
         this.artistRepository = artistRepository;
+        this.albumRepo = albumRepo;
     }
 
     public List<Artist> getArtists() {
@@ -56,5 +60,41 @@ public class artistService {
             throw new IllegalStateException("artist not found: "+ id);
         }
         return artistRepository.getSongsOfArtist(id);
+    }
+
+
+    // Authors Album
+
+    public List<Album> getAlbumsOfArtist(Long id){
+        if(artistRepository.findById(id).isEmpty()){
+            throw new IllegalStateException("artist not found: "+ id);
+        }
+        return artistRepository.getAlbumssOfArtist(id);
+    }
+
+    @Transactional 
+    public Album addAlbumToArtist(Long albumId, Long artistId){
+        Optional<Album> album = albumRepo.findById(albumId);
+        Optional<Artist> artist = artistRepository.findById(artistId);
+        if(album.isEmpty()){
+            throw new IllegalStateException("album not found: "+ albumId);
+        }else if(artist.isEmpty()){
+            throw new IllegalStateException("artist not found: "+ artistId);
+        }
+        artistRepository.addAlbumToArtist(albumId, artistId);
+        return album.get();
+    }
+
+    @Transactional 
+    public Album removeAlbumFromArtist(Long albumId, Long artistId){
+        Optional<Album> album = albumRepo.findById(albumId);
+        Optional<Artist> artist = artistRepository.findById(artistId);
+        if(album.isEmpty()){
+            throw new IllegalStateException("album not found: "+ albumId);
+        }else if(artist.isEmpty()){
+            throw new IllegalStateException("artist not found: "+ artistId);
+        }
+        artistRepository.deleteAlbumFromArtist(albumId, artistId);
+        return album.get();
     }
 }

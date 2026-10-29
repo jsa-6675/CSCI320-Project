@@ -1,10 +1,12 @@
 package com.music.service;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import com.music.persistance.songRepo;
+import com.music.entity.User;
 import com.music.persistance.userRepo;
 
 import jakarta.transaction.Transactional;
@@ -19,6 +21,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import java.time.LocalDate;
 @Service 
 public class userService {
     private final userRepo userRepo;
@@ -165,5 +168,26 @@ public class userService {
         }
         userRepo.deleteRatedSong(userId, songId);
         return song.get();
+    
+    public User findUserByUsername(String username){
+        return userRepo.findUserByUsername(username);
+    }
+
+    @Transactional
+    public boolean login(String username, String password) {
+        if (username == null || password == null) {
+            return false;
+        }
+
+        User user = userRepo.findUserByUsername(username);
+
+        if (user == null || !password.equals(user.getUserPassword())) {
+            return false;
+        }
+
+        user.setLastAccessDate(LocalDate.now());
+        userRepo.save(user);
+
+        return true;
     }
 }

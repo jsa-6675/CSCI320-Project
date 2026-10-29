@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.music.entity.ListensTo;
@@ -77,5 +78,12 @@ public interface userRepo extends JpaRepository<User, Long>{
     @Modifying 
     @Query(value = "DELETE FROM Rates l WHERE l.userId = ?1 AND l.songId = ?2", nativeQuery=true)
     void deleteRatedSong(long userId, long songId);
+    @Query("SELECT u from User u WHERE u.username =?1")
+    User findUserByUsername(String username);
+
+    @Query(value = "SELECT userpassword FROM appuser WHERE username= :username", nativeQuery = true)
+    String findPasswordByUsername(@Param ("username")String username);
+
+    
 }
     
