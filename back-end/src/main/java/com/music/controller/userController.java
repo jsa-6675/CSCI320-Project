@@ -41,7 +41,7 @@ public class userController {
 
     @DeleteMapping("/{id}")
     public User deleteUser(@PathVariable("id") Long id){
-        return userService.deletUser(id);
+        return userService.deleteUser(id);
     }
 
     @PostMapping

@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.music.service.userService;
 
+import jakarta.persistence.PrePersist;
 
 @Entity
 @Table(name = "appuser")
@@ -59,6 +60,28 @@ public class User{
         this.createDate = createDate;
         this.userPassword = userPassword;
         this.email = email;
+    }
+
+    public User(Long userId, String firstName, String lastName, String username, String userPassword, String email) {
+        this.userId = userId;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.username = username;
+        this.lastAccessDate = LocalDate.now();
+        this.createDate = LocalDate.now();
+        this.userPassword = userPassword;
+        this.email = email;
+    }
+
+    @PrePersist
+    private void setDefaultDates() {
+        LocalDate today = LocalDate.now();
+        if (lastAccessDate == null) {
+            lastAccessDate = today;
+        }
+        if (createDate == null) {
+            createDate = today;
+        }
     }
 
     public Long getUserId() {

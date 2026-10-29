@@ -39,7 +39,7 @@ public class userService {
     }
 
     @Transactional 
-    public User deletUser(Long id){
+    public User deleteUser(Long id){
        User u = userRepo.findUserbyId(id);
        if(u ==  null){
             throw new IllegalStateException("User not found:" + id);
