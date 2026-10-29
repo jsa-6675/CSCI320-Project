@@ -18,8 +18,8 @@ public interface genreRepo extends JpaRepository<Genre,Long>{
     @Query("SELECT g FROM Genre g WHERE g.genreId = ?1")
     Genre findGenreById(long id);
 
-    @Query("SELECT g FROM Genre g WHERE g.genreName = ?1")
-    Genre findGenreByName(String name);
+    @Query("SELECT g FROM Genre g WHERE LOWER(g.genreName) LIKE LOWER(CONCAT('%', ?1, '%'))")
+    List<Genre> findGenreByName(String name);
 
     @Modifying 
     @Query("DELETE FROM Genre g WHERE g.genreId = ?1")
@@ -28,6 +28,14 @@ public interface genreRepo extends JpaRepository<Genre,Long>{
     // Genre Has Song
     @Query(value="SELECT s.* FROM Song s INNER JOIN SongHasGenre sg ON s.songId = sg.songId INNER JOIN Genre g ON sg.genreId = g.genreId WHERE sg.genreId = ?1;", nativeQuery=true)
     List<Song> getSongsInGenre(long genreId);
+
+    @Modifying
+    @Query(value = "INSERT INTO SongHasGenre (genreId, songId) VALUES (?1, ?2)", nativeQuery=true)
+    void addSongToGenre(long genreId, long songId);
+
+    @Modifying 
+    @Query(value = "DELETE FROM SongHasGenre sg WHERE sg.genreId = ?1 AND sg.songId = ?2", nativeQuery=true)
+    void deleteSongFromGenre(long genreId, long songId);
 
     // Genre Has Album
 }
