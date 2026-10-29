@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.music.entity.Song;
 import com.music.entity.User;
+import com.music.entity.ListensTo;
 import com.music.entity.Rates;
 import com.music.service.userService;
 
@@ -75,7 +76,7 @@ public class userController {
 
     // ListensTo
     @GetMapping("/song/listens/{id}")
-    public List<Song> getListenedSongs(@PathVariable("id") Long id){
+    public List<ListensTo> getListenedSongs(@PathVariable("id") Long id){
         return userService.getListenedSongs(id);
     }
 

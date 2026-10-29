@@ -10,6 +10,7 @@ import com.music.persistance.userRepo;
 import jakarta.transaction.Transactional;
 
 import com.music.entity.Genre;
+import com.music.entity.ListensTo;
 import com.music.entity.Rates;
 import com.music.entity.Song;
 import com.music.entity.User;
@@ -93,7 +94,7 @@ public class userService {
         return follower.get();
     }
 
-    public List<Song> getListenedSongs(Long id){
+    public List<ListensTo> getListenedSongs(Long id){
         if(userRepo.findById(id).isEmpty()){
             throw new IllegalStateException("user not found: "+ id);
         }

@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import com.music.entity.ListensTo;
 import com.music.entity.Rates;
 import com.music.entity.Song;
 import com.music.entity.User;
@@ -39,8 +40,14 @@ public interface userRepo extends JpaRepository<User, Long>{
 
 
     // Listens
-    @Query(value="SELECT s.* FROM Song s INNER JOIN ListensTo l ON s.songId = l.songId INNER JOIN AppUser a ON l.userId = a.userId WHERE l.userId = ?1;", nativeQuery=true)
-    List<Song> getListenedSongs(long userId);
+    @Query(value = """
+        SELECT l.userid AS "userId",
+            l.songid AS "songId",
+            l.listendate AS "listendate"
+        FROM ListensTo l
+        WHERE l.userid = ?1
+        """, nativeQuery = true)
+    List<ListensTo> getListenedSongs(long userId);    
 
     @Modifying
     @Query(value = "INSERT INTO ListensTo (userId, songId, listenDate) VALUES (?1, ?2, ?3)", nativeQuery=true)
@@ -55,7 +62,7 @@ public interface userRepo extends JpaRepository<User, Long>{
     SELECT r.userid AS "userId",
            r.songid AS "songId",
            r.rating AS "rating"
-    FROM rates r
+    FROM Rates r
     WHERE r.userid = ?1
     """, nativeQuery = true)
     List<Rates> getRatedSongs(long userId);
