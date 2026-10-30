@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import com.music.service.playlistService;
 import java.util.List;
 import com.music.entity.Playlist;
+import com.music.entity.Song;
 import com.music.service.userService;
 
 
@@ -57,5 +58,20 @@ public class playlistController{
         return playlistService.createPlaylist(name, id);
     }
 
-        
+    // playlist conatains song
+
+    @GetMapping("/song/{id}")
+    public List<Song> getSongsInPlaylist(@PathVariable("id") Long id){
+        return playlistService.getSongsOnPlaylist(id);
+    }
+
+    @PostMapping("/song/add/{playlistId}/{songId}")
+    public Song addSongtoPlaylist(@PathVariable("playlistId") Long playlistId, @PathVariable("songId")Long songId){
+        return playlistService.addSongToPlaylist(songId, playlistId);
+    }
+
+    @DeleteMapping("/song/delete/{playlistId}/{songId}")
+    public Song removeSongFromSong(@PathVariable("playlistId") Long playlistId, @PathVariable("songId")Long songId){
+        return playlistService.removeSongFromPlaylist(songId, playlistId);
+    }
 }
