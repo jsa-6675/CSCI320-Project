@@ -116,6 +116,10 @@ public class User{
         return email;
     }
 
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }

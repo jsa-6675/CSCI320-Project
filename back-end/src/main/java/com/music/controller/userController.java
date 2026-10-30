@@ -111,12 +111,15 @@ public class userController {
     public Song deleteRatedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
         return userService.deleteRatedSong(userId, songId);
     }
+    
     @GetMapping("/username/{username}")
     public User findUserByUsername(@PathVariable("username") String username){
         return userService.findUserByUsername(username);
     }
 
-   @PostMapping("/login")
+    // Login
+    // Updates User's lastAccessDate
+   @PutMapping("/login")
    public boolean login(@RequestParam("username") String username, @RequestParam("password") String password){
         return userService.login(username, password);
    }
