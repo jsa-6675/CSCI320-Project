@@ -13,6 +13,7 @@ import jakarta.transaction.Transactional;
 
 import com.music.entity.Genre;
 import com.music.entity.ListensTo;
+import com.music.entity.Playlist;
 import com.music.entity.Rates;
 import com.music.entity.Song;
 import com.music.entity.User;
@@ -190,5 +191,12 @@ public class userService {
         userRepo.save(user);
 
         return true;
+    }
+
+    public List<Playlist> getPlaylistsByUser(long id){
+        if(userRepo.findById(id).isEmpty()){
+            throw new IllegalStateException("user not found: "+ id);
+        }
+        return userRepo.findPlaylistsOfuser(id);
     }
 }
