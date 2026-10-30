@@ -30,7 +30,7 @@ public interface playlistRepo extends JpaRepository<Playlist, Long>{
 
     // PlaylistContainsSong
 
-    @Query(value="SELECT s.* FROM Song s INNER JOIN PlaylistContainsSong pcs ON s.songId = pcs.songId INNER JOIN Playlist p ON pcs.playlistId = p.playlistId WHERE pcs.playlistId = ?1;", nativeQuery=true)
+    @Query(value="SELECT s.* FROM Song s INNER JOIN PlaylistContainsSong pcs ON s.songId = pcs.songId INNER JOIN Playlist p ON pcs.playlistId = p.playlistId WHERE pcs.playlistId = ?1 ORDER BY s.songName ASC;", nativeQuery=true)
     List<Song> getSongsInPlaylist(long playListId);
 
     @Modifying
