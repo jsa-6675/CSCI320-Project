@@ -10,8 +10,8 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.music.entity.ListensTo;
+import com.music.entity.Playlist;
 import com.music.entity.Rates;
-import com.music.entity.Song;
 import com.music.entity.User;
 
 
@@ -84,6 +84,9 @@ public interface userRepo extends JpaRepository<User, Long>{
     @Query(value = "SELECT userpassword FROM appuser WHERE username= :username", nativeQuery = true)
     String findPasswordByUsername(@Param ("username")String username);
 
+    // get all Playlists of a user
+    @Query(value = "SELECT p.* FROM Playlist p WHERE p.userId = ?1", nativeQuery = true)
+    List<Playlist> findPlaylistsOfuser(long userId);
     
 }
     
