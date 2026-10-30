@@ -112,6 +112,15 @@ public interface songRepo extends JpaRepository<Song, Long> {
             AND LOWER(album.albumName) LIKE LOWER(CONCAT('%', ?2, '%')))
         OR (LOWER(?1) = 'genre'
             AND LOWER(g.genreName) LIKE LOWER(CONCAT('%', ?2, '%')))
+    ORDER BY
+        CASE WHEN LOWER(?3) = 'song' AND UPPER(?4) = 'ASC' THEN s.songName END ASC,
+        CASE WHEN LOWER(?3) = 'song' AND UPPER(?4) = 'DESC' THEN s.songName END DESC,
+        CASE WHEN LOWER(?3) = 'artist' AND UPPER(?4) = 'ASC' THEN art.artistName END ASC,
+        CASE WHEN LOWER(?3) = 'artist' AND UPPER(?4) = 'DESC' THEN art.artistName END DESC,
+        CASE WHEN LOWER(?3) = 'genre' AND UPPER(?4) = 'ASC' THEN g.genreName END ASC,
+        CASE WHEN LOWER(?3) = 'genre' AND UPPER(?4) = 'DESC' THEN g.genreName END DESC,
+        CASE WHEN LOWER(?3) = 'releasedate' AND UPPER(?4) = 'ASC' THEN s.songReleaseDate END ASC,
+        CASE WHEN LOWER(?3) = 'releasedate' AND UPPER(?4) = 'DESC' THEN s.songReleaseDate END DESC
     """, nativeQuery = true)
-    List<FullSongInfo> getFullInfo(String searchType, String searchKeyword);
+    List<FullSongInfo> getFullInfo(String searchType, String searchKeyword, String sortBy, String sortDirection);
 }
