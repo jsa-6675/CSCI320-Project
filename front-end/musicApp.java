@@ -949,8 +949,37 @@ public class musicApp {
     }
 
     public static void displaySearch(HttpClient client, Scanner in) {
-        String searchType = "song";
-        System.out.print("Enter a song name to search for: ");
+        System.out.println("\nSearch by?");
+        System.out.println("1. Song");
+        System.out.println("2. Artist");
+        System.out.println("3. Genre");
+        System.out.println("4. Album");
+        System.out.println("0. Back");
+
+        String searchType;
+        String searchLabel;
+        switch (in.nextLine().trim()) {
+            case "1":
+                searchType = "song";
+                searchLabel = "song name";
+                break;
+            case "2":
+                searchType = "artist";
+                searchLabel = "artist name";
+                break;
+            case "3":
+                searchType = "genre";
+                searchLabel = "genre name";
+                break;
+            case "4":
+                searchType = "album";
+                searchLabel = "album name";
+                break;
+            default:
+                return;
+        }
+
+        System.out.print("Enter the " + searchLabel + " to search for: ");
         String searchInfo = in.nextLine().trim();
         if (searchInfo.isEmpty()) {
             System.out.println("Please enter something to search for.");
