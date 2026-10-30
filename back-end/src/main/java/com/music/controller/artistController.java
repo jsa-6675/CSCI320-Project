@@ -62,13 +62,6 @@ public class artistController {
         return(artistService.updateArtist(artist));
     }
 
-    // Create Song
-
-    @GetMapping("/song/{id}")
-    public List<Song> getSongsOfArtist(@PathVariable("id") Long id){
-        return artistService.getSongOfArtist(id);
-    }
-
     // Authors Albums
 
     @GetMapping("/album/{id}")
@@ -85,4 +78,22 @@ public class artistController {
     public Album removeAlbumfromArtist(@PathVariable("artistId") Long artistId, @PathVariable("albumId")Long albumId){
         return artistService.removeAlbumFromArtist(albumId, artistId);
     }
+
+    // Create Song
+
+    @GetMapping("/song/{id}")
+    public List<Song> getSongsOfArtist(@PathVariable("id") Long id){
+        return artistService.getSongsByArtist(id);
+    }
+
+    @PostMapping("/song/add/{artistId}/{songId}")
+    public Song addSongToArtist(@PathVariable("artistId") Long artistId, @PathVariable("songId")Long songId){
+        return artistService.addSongToArtist(songId, artistId);
+    }
+
+    @DeleteMapping("/song/delete/{artistId}/{songId}")
+    public Song removeSongfromArtist(@PathVariable("artistId") Long artistId, @PathVariable("songId")Long songId){
+        return artistService.removeSongFronmArtist(songId, artistId);
+    }
+
 }

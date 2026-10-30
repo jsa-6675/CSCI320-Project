@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.music.entity.Album;
+import com.music.entity.Artist;
 import com.music.entity.Genre;
 import com.music.entity.Song;
 import com.music.service.songService;
@@ -89,5 +90,22 @@ public class songController {
     @DeleteMapping("/album/delete/{songId}/{albumId}")
     public Album removeAlbumFromSong(@PathVariable("songId") Long songId, @PathVariable("albumId")Long albumId){
         return SongService.removeAlbumFromSong(albumId, songId);
+    }
+
+    // Create Song
+
+    @GetMapping("/artist/{id}")
+    public List<Artist> getArtistsOfSong(@PathVariable("id") Long id){
+        return SongService.getArtistsOfSong(id);
+    }
+
+    @PostMapping("/artist/add/{songId}/{artistId}")
+    public Artist addArtistToSong(@PathVariable("artistId") Long artistId, @PathVariable("songId")Long songId){
+        return SongService.addArtistToSong(songId, artistId);
+    }
+
+    @DeleteMapping("/artist/delete/{songId}/{artistId}")
+    public Artist removeArtistFromSong(@PathVariable("artistId") Long artistId, @PathVariable("songId")Long songId){
+        return SongService.removeArtistFromSong(songId, artistId);
     }
 }

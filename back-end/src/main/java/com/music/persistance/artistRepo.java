@@ -24,12 +24,19 @@ public interface artistRepo extends JpaRepository<Artist, Long>{
     @Query("DELETE FROM Artist a WHERE a.artistId = ?1")
     void deleteArtist(long id);
 
-    // Artist Has Songs
+    // Create Song
     @Query(value="SELECT s.* FROM Song s INNER JOIN CreateSong sha ON s.songId = sha.songId INNER JOIN Artist a ON sha.artistId = a.artistId WHERE sha.artistId = ?1;", nativeQuery=true)
     List<Song> getSongsOfArtist(long artistId);
 
-    //TODO: Add getAlbumsOfArtist once Album is implemented
+    @Modifying
+    @Query(value = "INSERT INTO CreateSong (artistId, songId) VALUES (?2, ?1)", nativeQuery=true)
+    void addSongToArtist(long songId, long artistId);
 
+    @Modifying 
+    @Query(value = "DELETE FROM CreateSong cs WHERE cs.artistId = ?2 AND cs.songId = ?1", nativeQuery=true)
+    void deleteSongFromArtist(long songId, long artistId);
+
+    
     // AuthorsAlbum
     
     @Query(value="SELECT al.* FROM Album al INNER JOIN AuthorsAlbum aa ON al.albumId = aa.albumId INNER JOIN Artist ar ON aa.artistId = ar.artistId WHERE aa.artistId = ?1;", nativeQuery=true)
