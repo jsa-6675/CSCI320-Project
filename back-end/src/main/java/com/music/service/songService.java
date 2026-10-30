@@ -211,7 +211,7 @@ public class songService {
         return playlist.get();
     }
 
-    public List<FullSongInfo> getFullInfo(String searchType, String searchKeyword){
+    public List<FullSongInfo> getFullInfo(String searchType, String searchKeyword, String sortBy, String sortDirection){
         if (!(searchType.toLowerCase().equals("song") 
             || searchType.toLowerCase().equals("artist") 
             || searchType.toLowerCase().equals("album") 
