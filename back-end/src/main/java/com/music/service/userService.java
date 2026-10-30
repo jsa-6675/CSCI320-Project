@@ -176,21 +176,21 @@ public class userService {
     }
 
     @Transactional
-    public boolean login(String username, String password) {
+    public User login(String username, String password) {
         if (username == null || password == null) {
-            return false;
+            throw new IllegalStateException("username or password is empty");
         }
 
         User user = userRepo.findUserByUsername(username);
 
         if (user == null || !password.equals(user.getUserPassword())) {
-            return false;
+            throw new IllegalStateException("user not found for this Username" + username);
         }
 
         user.setLastAccessDate(LocalDate.now());
         userRepo.save(user);
 
-        return true;
+        return user;
     }
 
     public List<Playlist> getPlaylistsByUser(long id){

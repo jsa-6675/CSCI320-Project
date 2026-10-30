@@ -1,15 +1,24 @@
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
+import java.util.Map;
 import java.util.Scanner;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 public class musicApp {
     private static final String BASE_URL = "http://localhost:8080";
-    private static final Long userId;
+    private static final ObjectMapper JSON = new ObjectMapper();
+    private static  Long userId;
     public static void main(String[] args) {
         HttpClient client = HttpClient.newHttpClient();
         Scanner scanner = new Scanner(System.in);
@@ -77,7 +86,9 @@ public class musicApp {
 
     public static boolean login(HttpClient client, String username, String password)
             throws IOException, InterruptedException {
-        String formData = "username=" + username + "&password=" + password;
+        userId = null;
+        String formData = "username=" + URLEncoder.encode(username, StandardCharsets.UTF_8)
+                + "&password=" + URLEncoder.encode(password, StandardCharsets.UTF_8);
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + "/user/login"))
@@ -86,10 +97,29 @@ public class musicApp {
                 .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() == 401) {
+            return false;
+        }
         if (response.statusCode() != 200) {
             throw new IOException("Server returned HTTP " + response.statusCode());
         }
-        return Boolean.parseBoolean(response.body().trim());
+
+        String body = response.body().trim();
+        if (body.isEmpty() || body.equals("null")) {
+            return false;
+        }
+
+        try {
+            JsonNode user = JSON.readTree(body);
+            JsonNode id = user.get("userId");
+            if (id == null || !id.isIntegralNumber() || !id.canConvertToLong()) {
+                throw new IOException("Login response did not contain a valid userId");
+            }
+            userId = id.longValue();
+        } catch (JacksonException e) {
+            throw new IOException("Login response contained invalid JSON", e);
+        }
+        return true;
     }
 
     public static void createUser(HttpClient client, String firstName, String lastName, String username, String email,
@@ -160,17 +190,216 @@ public class musicApp {
         String choice = scanner.nextLine();
         switch (choice){
             case "1":
-
+                playlist(scanner);
+                break;
+            case "2":
+                createPlaylist(scanner);
+                break;
+            case "3":
+                return;
         }
 
     }
 
-    public static void  getPlaylist(){
-        
+
+    public static void playlist(Scanner scanner){
+        System.out.println("\n1. edit playlist");
+        System.out.println("2. Show all Playlist");
+        System.out.println("3. back");
+        String choice = scanner.nextLine();
+
+        switch(choice){
+            case "1":
+                editPlaylist(scanner);
+                break;
+            case "2":
+                getPlaylist(scanner);
+
+                break;
+            case "3":
+                return;
+        }
     }
 
-    public static void getSongsInPlaylist(){
-        return;
+    
+    public static void editPlaylist(Scanner scanner){
+        try {
+            HttpClient client = HttpClient.newHttpClient();
+            JsonNode playlists = getUserPlaylists(client);
+            if (playlists.isEmpty()) {
+                System.out.println("You do not have any playlists to edit.");
+                return;
+            }
+
+            System.out.println("\n=== Choose a playlist to edit ===");
+            for (int i = 0; i < playlists.size(); i++) {
+                System.out.println((i + 1) + ". " + playlists.get(i).path("playlistName").asString());
+            }
+            System.out.println("0. Back");
+            System.out.print("Choose an option: ");
+
+            int choice;
+            try {
+                choice = Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a number from the list.");
+                return;
+            }
+            if (choice == 0) {
+                return;
+            }
+            if (choice < 1 || choice > playlists.size()) {
+                System.out.println("Please choose an option from the list.");
+                return;
+            }
+
+            JsonNode selectedPlaylist = playlists.get(choice - 1);
+            long playlistId = selectedPlaylist.path("playlistId").longValue();
+            System.out.println("Enter new name for " + selectedPlaylist.path("playlistName").asString() + ":");
+            String name = scanner.nextLine().trim();
+            if (name.isEmpty()) {
+                System.out.println("Please enter a playlist name.");
+                return;
+            }
+
+            String body = JSON.writeValueAsString(Map.of(
+                    "playlistId", playlistId,
+                    "playlistName", name,
+                    "userId", userId));
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(BASE_URL + "/playlist"))
+                    .header("Content-Type", "application/json")
+                    .PUT(HttpRequest.BodyPublishers.ofString(body))
+                    .build();
+
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() == 200 || response.statusCode() == 204) {
+                System.out.println("Playlist updated successfully!");
+            } else {
+                System.out.println("Could not update playlist. HTTP " + response.statusCode());
+            }
+        } catch (JacksonException e) {
+            System.out.println("Could not process the playlist JSON.");
+        } catch (IOException e) {
+            System.out.println("Playlist request failed: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+    public static void  getPlaylist(Scanner scanner){
+        if (userId == null) {
+            System.out.println("Please log in to view your playlists.");
+            return;
+        }
+        try {
+            JsonNode playlists = getUserPlaylists(HttpClient.newHttpClient());
+            if (playlists.isEmpty()) {
+                System.out.println("You do not have any playlists yet.");
+                return;
+            }
+            System.out.println("\n=== Your playlists ===");
+            for (JsonNode playlist : playlists) {
+                long playlistId = playlist.path("playlistId").longValue();
+                JsonNode songs = getSongsInPlaylist(HttpClient.newHttpClient(), playlistId);
+                long totalSeconds = 0;
+                for (JsonNode song : songs) {
+                    String length = song.path("length").asString();
+                    try {
+                        totalSeconds += LocalTime.parse(length).toSecondOfDay();
+                    } catch (DateTimeParseException e) {
+                        // Keep listing the playlist if one song has a missing or invalid length.
+                    }
+                }
+                System.out.println(playlistId + ": " + playlist.path("playlistName").asString()
+                        + " | " + songs.size() + " song" + (songs.size() == 1 ? "" : "s")
+                        + " | " + formatDuration(totalSeconds));
+            }
+
+        } catch (JacksonException e) {
+            System.out.println("Could not read the playlist response.");
+        } catch (IOException e) {
+            System.out.println("Playlist request failed: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private static JsonNode getUserPlaylists(HttpClient client) throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + "/user/playlist/" + userId))
+                .GET()
+                .build();
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() != 200) {
+            throw new IOException("Server returned HTTP " + response.statusCode());
+        }
+        JsonNode playlists = JSON.readTree(response.body());
+        if (playlists == null || !playlists.isArray()) {
+            throw new IOException("Server did not return a playlist list");
+        }
+        return playlists;
+    }
+
+    private static JsonNode getSongsInPlaylist(HttpClient client, long playlistId)
+            throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + "/playlist/song/" + playlistId))
+                .GET()
+                .build();
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() != 200) {
+            throw new IOException("Server returned HTTP " + response.statusCode()
+                    + " while loading songs for playlist " + playlistId);
+        }
+        JsonNode songs = JSON.readTree(response.body());
+        if (songs == null || !songs.isArray()) {
+            throw new IOException("Server did not return a song list for playlist " + playlistId);
+        }
+        return songs;
+    }
+
+    private static String formatDuration(long totalSeconds) {
+        long hours = totalSeconds / 3600;
+        long minutes = (totalSeconds % 3600) / 60;
+        long seconds = totalSeconds % 60;
+        return String.format("%d:%02d:%02d", hours, minutes, seconds);
+    }
+
+
+
+    public static void createPlaylist(Scanner scanner){
+
+        System.out.println("Enter playlist name: ");
+        String name = scanner.nextLine().trim();
+        if (name.isEmpty()) {
+            System.out.println("Please enter a playlist name.");
+            return;
+        }
+
+        String encodedName = URLEncoder.encode(name, StandardCharsets.UTF_8).replace("+", "%20");
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + "/playlist/" + userId + "/" + encodedName))
+                .POST(HttpRequest.BodyPublishers.noBody())
+                .build();
+
+        try {
+            HttpClient client = HttpClient.newHttpClient();
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() == 200 || response.statusCode() == 201) {
+                System.out.println("Playlist created successfully!");
+                if (!response.body().isBlank()) {
+                    System.out.println(JSON.readTree(response.body()).toPrettyString());
+                }
+            } else {
+                System.out.println("Could not create playlist. HTTP " + response.statusCode());
+            }
+        } catch (JacksonException e) {
+            System.out.println("Could not read the created playlist's response.");
+        } catch (IOException e) {
+            System.out.println("Playlist request failed: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     public static void searchSongs(Scanner scanner) {

@@ -28,11 +28,12 @@ mvn spring-boot:run
 
 #### Command-line frontend
 
-From the repository root, run:
+With Java 17 or newer and Maven installed, run from the repository root:
 
 ```powershell
-java front-end/musicApp.java
+mvn -f front-end/pom.xml compile exec:java
 ```
 
+Maven includes the Jackson dependency used to read the login response.
 
 
