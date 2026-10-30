@@ -218,14 +218,16 @@ public class songService {
             || searchType.toLowerCase().equals("genre"))){
             throw new ResponseStatusException(
                 HttpStatus.BAD_REQUEST, "not valid search type: " + searchType);
-        } else if (!(sortBy.toLowerCase().equals("song") 
+        } else if (!(sortBy.toLowerCase().equals("default")
+            || sortBy.toLowerCase().equals("song")
             || sortBy.toLowerCase().equals("artist")
             || sortBy.toLowerCase().equals("genre") 
             || sortBy.toLowerCase().equals("releasedate"))){
             throw new ResponseStatusException(
                 HttpStatus.BAD_REQUEST, "not valid sort type: " + sortBy);
-        } else if (!(sortDirection.toUpperCase().equals("ASC") 
-            || sortDirection.toUpperCase().equals("DESC")
+        } else if ((!(sortDirection.toUpperCase().equals("ASC") 
+            || sortDirection.toUpperCase().equals("DESC"))
+            || !(sortBy.toLowerCase().equals("default"))
         )){
             throw new ResponseStatusException(
                 HttpStatus.BAD_REQUEST, "not valid sort type: " + sortBy);
