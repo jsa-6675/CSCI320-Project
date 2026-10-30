@@ -113,6 +113,8 @@ public interface songRepo extends JpaRepository<Song, Long> {
         OR (LOWER(?1) = 'genre'
             AND LOWER(g.genreName) LIKE LOWER(CONCAT('%', ?2, '%')))
     ORDER BY
+        CASE WHEN LOWER(?3) = 'default' THEN s.songName END ASC,
+        CASE WHEN LOWER(?3) = 'default' THEN art.artistName END ASC,
         CASE WHEN LOWER(?3) = 'song' AND UPPER(?4) = 'ASC' THEN s.songName END ASC,
         CASE WHEN LOWER(?3) = 'song' AND UPPER(?4) = 'DESC' THEN s.songName END DESC,
         CASE WHEN LOWER(?3) = 'artist' AND UPPER(?4) = 'ASC' THEN art.artistName END ASC,
