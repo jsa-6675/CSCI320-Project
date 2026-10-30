@@ -986,32 +986,29 @@ public class musicApp {
             return;
         }
 
-        if (!runSongSearch(client, searchType, searchInfo, "default", "ASC")) {
-            return;
-        }
-
-        System.out.println("\nSort by?");
-        System.out.println("1. Default");
-        System.out.println("2. Song name");
-        System.out.println("3. Artist name");
-        System.out.println("4. Genre name");
-        System.out.println("5. Release date");
-        System.out.println("0. Back");
-        String sortType = switch (in.nextLine().trim()) {
-            case "1" -> "default";
-            case "2" -> "song";
-            case "3" -> "artist";
-            case "4" -> "genre";
-            case "5" -> "releasedate";
-            default -> null;
-        };
-        if (sortType == null) {
-            return;
-        }
-
+        String sortType = "default";
         String sortOrder = "ASC";
         while (!Thread.currentThread().isInterrupted()) {
             if (!runSongSearch(client, searchType, searchInfo, sortType, sortOrder)) {
+                return;
+            }
+
+            System.out.println("\nSort by?");
+            System.out.println("1. Default");
+            System.out.println("2. Song name");
+            System.out.println("3. Artist name");
+            System.out.println("4. Genre name");
+            System.out.println("5. Release date");
+            System.out.println("0. Back");
+            sortType = switch (in.nextLine().trim()) {
+                case "1" -> "default";
+                case "2" -> "song";
+                case "3" -> "artist";
+                case "4" -> "genre";
+                case "5" -> "releasedate";
+                default -> null;
+            };
+            if (sortType == null) {
                 return;
             }
 
