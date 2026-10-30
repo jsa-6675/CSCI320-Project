@@ -688,4 +688,47 @@ public class musicApp {
         }
     }
 
+    public static void displaySearch(HttpClient client, Scanner in){
+
+        String searchType;
+        String searchInfo;
+        String sortType;
+        String sortOrder;
+        String input = in.nextLine("Search by?\n1.Song\n2.Artist\n3.Album\n4.Genre\n Else.Back");
+        switch (input) {
+            case "1":
+                searchType = "song";
+                System.out.print("Enter Song name: ");
+                break;
+            case "2":
+                searchType = "artist";
+                System.out.print("Enter Artist name: ");
+                break;
+            case "3":
+                searchType = "album";
+                System.out.print("Enter Album name: ");
+                break;
+            case "4":
+                searchType = "genre";
+                System.out.print("Enter Genre name");
+            default:
+                return;
+        }
+
+        searchInfo = in.nextLine();
+
+
+
+        HttpRequest request = HttpRequest.newBuilder()
+            .uri(URI.create(BASE_URL + "/song/fullinfo?searchType=Song&searchKeyword=&sortBy=default&sortDirection=ASC"))
+            .GET()
+            .build();
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        if(response.statusCode != 200){
+            throw new IOException("Server returned HTTP " + response.statusCode()
+                    + " while seacrhing info of songs" + songId);
+        }
+    }
+
+
 }
