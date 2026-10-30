@@ -26,4 +26,13 @@ ssh -N -L 5433:127.0.0.1:5432 [rit username]@starbug.cs.rit.edu
 #### Second Terminal
 mvn spring-boot:run
 
+#### Command-line frontend
+
+From the repository root, run:
+
+```powershell
+java front-end/musicApp.java
+```
+
+
 

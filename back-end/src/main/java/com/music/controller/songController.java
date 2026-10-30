@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.music.entity.Album;
@@ -48,8 +49,13 @@ public class songController {
     }
 
     @GetMapping("/search/{name}")
-    public Song findSongByName(@PathVariable ("name") String name){
+    public List<Song> findSongByName(@PathVariable ("name") String name){
         return SongService.findSongByName(name);
+    }
+
+    @GetMapping("/search/author")
+    public List<Song> findSongsByAuthorName(@RequestParam("name") String authorName){
+        return SongService.findSongsByAuthorName(authorName);
     }
 
     @PutMapping
