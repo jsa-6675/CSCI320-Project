@@ -227,7 +227,6 @@ public class songService {
                 HttpStatus.BAD_REQUEST, "not valid sort type: " + sortBy);
         } else if ((!(sortDirection.toUpperCase().equals("ASC") 
             || sortDirection.toUpperCase().equals("DESC"))
-            || !(sortBy.toLowerCase().equals("default"))
         )){
             throw new ResponseStatusException(
                 HttpStatus.BAD_REQUEST, "not valid sort type: " + sortBy);
