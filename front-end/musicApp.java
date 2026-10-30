@@ -170,7 +170,6 @@ public class musicApp {
             String choice = scanner.nextLine();
             switch (choice) {
                 case "1":
-                    searchSongs(scanner);
                     break;
                 case "2":
                     collections(scanner);
