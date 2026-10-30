@@ -410,6 +410,7 @@ public class musicApp {
                 System.out.println("Total: " + songs.size() + " songs | "
                         + formatDuration(getTotalLength(songs)));
             }
+            System.out.println("P. Play entire playlist");
             System.out.println("A. Add a song");
             System.out.println("L. Add all songs from an album");
             System.out.println("D. Delete a song");
@@ -419,6 +420,10 @@ public class musicApp {
             String choice = scanner.nextLine().trim();
             if (choice.equals("0")) {
                 return;
+            }
+            if (choice.equalsIgnoreCase("P")) {
+                playPlaylist(client, songs);
+                continue;
             }
             if (choice.equalsIgnoreCase("A")) {
                 addSongToPlaylist(scanner, client, playlistId, songs);
@@ -553,6 +558,19 @@ public class musicApp {
             System.out.println("Playing: " + song.path("songName").asString());
         } else {
             System.out.println("Could not play song. HTTP " + response.statusCode());
+        }
+    }
+
+    private static void playPlaylist(HttpClient client, JsonNode songs)
+            throws IOException, InterruptedException {
+        if (songs.isEmpty()) {
+            System.out.println("This playlist has no songs to play.");
+            return;
+        }
+
+        System.out.println("Playing entire playlist:");
+        for (JsonNode song : songs) {
+            playSong(client, song);
         }
     }
 
@@ -697,9 +715,7 @@ public class musicApp {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() == 200 || response.statusCode() == 201) {
                 System.out.println("Playlist created successfully!");
-                if (!response.body().isBlank()) {
-                    System.out.println(JSON.readTree(response.body()).toPrettyString());
-                }
+                
             } else {
                 System.out.println("Could not create playlist. HTTP " + response.statusCode());
             }
@@ -933,53 +949,36 @@ public class musicApp {
     }
 
     public static void displaySearch(HttpClient client, Scanner in) {
-        String searchType;
-        System.out.println("\nSearch by?");
-        System.out.println("1. Song");
-        System.out.println("2. Artist");
-        System.out.println("3. Album");
-        System.out.println("4. Genre");
-        System.out.println("0. Back");
-
-        switch (in.nextLine().trim()) {
-            case "1":
-                searchType = "song";
-                System.out.print("Enter Song name: ");
-                break;
-            case "2":
-                searchType = "artist";
-                System.out.print("Enter Artist name: ");
-                break;
-            case "3":
-                searchType = "album";
-                System.out.print("Enter Album name: ");
-                break;
-            case "4":
-                searchType = "genre";
-                System.out.print("Enter Genre name: ");
-                break;
-            default:
-                return;
-        }
-
+        String searchType = "song";
+        System.out.print("Enter a song name to search for: ");
         String searchInfo = in.nextLine().trim();
         if (searchInfo.isEmpty()) {
             System.out.println("Please enter something to search for.");
             return;
         }
+
+        if (!runSongSearch(client, searchType, searchInfo, "default", "ASC")) {
+            return;
+        }
+
         System.out.println("\nSort by?");
         System.out.println("1. Default");
         System.out.println("2. Song name");
         System.out.println("3. Artist name");
         System.out.println("4. Genre name");
         System.out.println("5. Release date");
+        System.out.println("0. Back");
         String sortType = switch (in.nextLine().trim()) {
+            case "1" -> "default";
             case "2" -> "song";
             case "3" -> "artist";
             case "4" -> "genre";
             case "5" -> "releasedate";
-            default -> "default";
+            default -> null;
         };
+        if (sortType == null) {
+            return;
+        }
 
         String sortOrder = "ASC";
         while (!Thread.currentThread().isInterrupted()) {
@@ -1032,10 +1031,14 @@ public class musicApp {
                 return false;
             }
 
-            System.out.println("\n=== Search results (" + sortOrder + ") ===");
+            System.out.println("\n=== Search results (" + sortType + ", " + sortOrder + ") ===");
             for (int i = 0; i < songs.size(); i++) {
                 JsonNode song = songs.get(i);
-                System.out.println((i + 1) + ". " + song.path("songName").asString("Unknown song"));
+                String songName = song.path("songName").asString().trim();
+                if (songName.isEmpty()) {
+                    songName = "Unknown song";
+                }
+                System.out.println((i + 1) + ". Song: " + songName);
                 System.out.println("   Artist: " + song.path("artistName").asString("Unknown"));
                 System.out.println("   Album: " + song.path("albumName").asString("Unknown"));
                 System.out.println("   Genre: " + song.path("genreName").asString("Unknown"));
