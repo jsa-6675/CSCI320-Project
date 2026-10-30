@@ -10,14 +10,18 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.music.entity.Album;
 import com.music.entity.Artist;
+import com.music.entity.FullSongInfo;
 import com.music.entity.Genre;
 import com.music.entity.Playlist;
 import com.music.entity.Song;
 import com.music.service.songService;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/song")
@@ -52,6 +56,11 @@ public class songController {
     @GetMapping("/search/{name}")
     public List<Song> findSongByName(@PathVariable ("name") String name){
         return SongService.findSongByName(name);
+    }
+
+    @GetMapping("/search/author")
+    public List<Song> findSongsByAuthorName(@RequestParam("name") String authorName){
+        return SongService.findSongsByAuthorName(authorName);
     }
 
     @PutMapping
@@ -126,4 +135,15 @@ public class songController {
     public Playlist removePlaylistToSong(@PathVariable("playlistId") Long playlistId, @PathVariable("songId")Long songId){
         return SongService.removePlaylistFromSong(songId, playlistId);
     }
+
+    @GetMapping("/fullinfo")
+    public List<FullSongInfo> getFullInfo(
+        @RequestParam("searchType") String searchType,
+        @RequestParam("searchKeyword") String searchKeyword,
+        @RequestParam("sortBy") String sortBy,
+        @RequestParam("sortDirection") String sortDirection
+    ) {
+        return SongService.getFullInfo(searchType, searchKeyword, sortBy, sortDirection);
+    }
+    
 }

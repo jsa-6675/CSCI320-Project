@@ -26,4 +26,14 @@ ssh -N -L 5433:127.0.0.1:5432 [rit username]@starbug.cs.rit.edu
 #### Second Terminal
 mvn spring-boot:run
 
+#### Command-line frontend
+
+With Java 17 or newer and Maven installed, run from the repository root:
+
+```powershell
+mvn -f front-end/pom.xml compile exec:java
+```
+
+Maven includes the Jackson dependency used to read the login response.
+
 
