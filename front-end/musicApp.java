@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 public class musicApp {
     private static final String BASE_URL = "http://localhost:8080";
-
+    private static final Long userId;
     public static void main(String[] args) {
         HttpClient client = HttpClient.newHttpClient();
         Scanner scanner = new Scanner(System.in);
@@ -82,7 +82,7 @@ public class musicApp {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + "/user/login"))
                 .header("Content-Type", "application/x-www-form-urlencoded")
-                .POST(HttpRequest.BodyPublishers.ofString(formData))
+                .PUT(HttpRequest.BodyPublishers.ofString(formData))
                 .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
@@ -143,7 +143,8 @@ public class musicApp {
                     searchSongs(scanner);
                     break;
                 case "2":
-
+                    collections(scanner);
+                    break;
                 case "4":
                     return;
             }
@@ -157,6 +158,19 @@ public class musicApp {
         System.out.println("3.back");
 
         String choice = scanner.nextLine();
+        switch (choice){
+            case "1":
+
+        }
+
+    }
+
+    public static void  getPlaylist(){
+        
+    }
+
+    public static void getSongsInPlaylist(){
+        return;
     }
 
     public static void searchSongs(Scanner scanner) {
@@ -204,11 +218,13 @@ public class musicApp {
 
             HttpClient client = HttpClient.newHttpClient();
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            String body = response.body().trim();
             if (response.statusCode() != 200) {
                 System.out.println("Song search failed. HTTP " + response.statusCode());
-            } else if (response.body().isBlank() || response.body().trim().equals("null")) {
+            } else if (body.isEmpty() || body.equals("null") || body.equals("[]")) {
                 System.out.println("No song found with that name.");
-                System.out.println(response.body());
+            } else {
+                System.out.println(body);
             }
         } catch (URISyntaxException e) {
             System.out.println("Invalid song search URL: " + e.getMessage());
