@@ -10,8 +10,10 @@ import org.springframework.stereotype.Repository;
 
 import com.music.entity.Album;
 import com.music.entity.Artist;
+import com.music.entity.FullSongInfo;
 import com.music.entity.Genre;
 import com.music.entity.Playlist;
+import com.music.entity.Rates;
 import com.music.entity.Song;
 
 @Repository
@@ -51,7 +53,7 @@ public interface songRepo extends JpaRepository<Song, Long> {
 
     // Song On Album
 
-   @Query(value="SELECT a.* FROM Album a INNER JOIN SongOnAlbum SOA ON a.albumId = SOA.albumId INNER JOIN Song s ON SOA.songId = s.songId WHERE SOA.songId = ?1;", nativeQuery=true)
+    @Query(value="SELECT a.* FROM Album a INNER JOIN SongOnAlbum SOA ON a.albumId = SOA.albumId INNER JOIN Song s ON SOA.songId = s.songId WHERE SOA.songId = ?1;", nativeQuery=true)
     List<Album> getAlbumsWithSong(long songId);
 
     @Modifying
@@ -86,5 +88,51 @@ public interface songRepo extends JpaRepository<Song, Long> {
 
     @Modifying 
     @Query(value = "DELETE FROM PlaylistContainsSong pcs WHERE pcs.songId = ?2 AND pcs.playlistId = ?1", nativeQuery=true)
-    void deletePlaylistFromSong(long playlistId, long songId);    
+    void deletePlaylistFromSong(long playlistId, long songId);
+    
+    @Query(value = """
+    SELECT s.songId AS "songId",
+           art.artistId AS "artistId",
+           album.albumId AS "albumId",
+           g.genreId AS "genreId",
+           s.songName AS "songName",
+           art.artistName AS "artistName",
+           album.albumName AS "albumName",
+           g.genreName AS "genreName",
+           s.length AS "length",
+           s.songReleaseDate AS "songReleaseDate",
+           (
+               SELECT COUNT(*)
+               FROM ListensTo l
+               WHERE l.songId = s.songId
+           ) AS "listensCount"
+    FROM Song s
+    INNER JOIN CreateSong cs ON cs.songId = s.songId
+    INNER JOIN Artist art ON art.artistId = cs.artistId
+    INNER JOIN SongOnAlbum sa ON sa.songId = s.songId
+    INNER JOIN Album album ON album.albumId = sa.albumId
+    INNER JOIN SongHasGenre sg ON sg.songId = s.songId
+    INNER JOIN Genre g ON g.genreId = sg.genreId
+    WHERE
+        (LOWER(?1) = 'song'
+            AND LOWER(s.songName) LIKE LOWER(CONCAT('%', ?2, '%')))
+        OR (LOWER(?1) = 'artist'
+            AND LOWER(art.artistName) LIKE LOWER(CONCAT('%', ?2, '%')))
+        OR (LOWER(?1) = 'album'
+            AND LOWER(album.albumName) LIKE LOWER(CONCAT('%', ?2, '%')))
+        OR (LOWER(?1) = 'genre'
+            AND LOWER(g.genreName) LIKE LOWER(CONCAT('%', ?2, '%')))
+    ORDER BY
+        CASE WHEN LOWER(?3) = 'default' THEN s.songName END ASC,
+        CASE WHEN LOWER(?3) = 'default' THEN art.artistName END ASC,
+        CASE WHEN LOWER(?3) = 'song' AND UPPER(?4) = 'ASC' THEN s.songName END ASC,
+        CASE WHEN LOWER(?3) = 'song' AND UPPER(?4) = 'DESC' THEN s.songName END DESC,
+        CASE WHEN LOWER(?3) = 'artist' AND UPPER(?4) = 'ASC' THEN art.artistName END ASC,
+        CASE WHEN LOWER(?3) = 'artist' AND UPPER(?4) = 'DESC' THEN art.artistName END DESC,
+        CASE WHEN LOWER(?3) = 'genre' AND UPPER(?4) = 'ASC' THEN g.genreName END ASC,
+        CASE WHEN LOWER(?3) = 'genre' AND UPPER(?4) = 'DESC' THEN g.genreName END DESC,
+        CASE WHEN LOWER(?3) = 'releasedate' AND UPPER(?4) = 'ASC' THEN s.songReleaseDate END ASC,
+        CASE WHEN LOWER(?3) = 'releasedate' AND UPPER(?4) = 'DESC' THEN s.songReleaseDate END DESC
+    """, nativeQuery = true)
+    List<FullSongInfo> getFullInfo(String searchType, String searchKeyword, String sortBy, String sortDirection);
 }

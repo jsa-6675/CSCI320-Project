@@ -731,4 +731,17 @@ public class musicApp {
     }
 
 
+
+
+
+    public void playSong(Scanner scanner) {
+
+        System.out.println("Play song?y/n");
+        String choice = scanner.nextLine();
+        switch (choice) {
+            case "y":
+                // to-do: update last listend date of song
+                return;
+        }
+    }
 }
