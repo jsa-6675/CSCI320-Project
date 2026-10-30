@@ -85,7 +85,7 @@ public interface userRepo extends JpaRepository<User, Long>{
     String findPasswordByUsername(@Param ("username")String username);
 
     // get all Playlists of a user
-    @Query(value = "SELECT p.* FROM Playlist p WHERE p.userId = ?1", nativeQuery = true)
+    @Query(value = "SELECT p.* FROM Playlist p WHERE p.userId = ?1 ORDER BY p.playlistName ASC", nativeQuery = true)
     List<Playlist> findPlaylistsOfuser(long userId);
     
 }
