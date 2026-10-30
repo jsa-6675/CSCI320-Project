@@ -131,8 +131,13 @@ public class songController {
     }
 
     @GetMapping("/fullinfo")
-    public List<FullSongInfo> getFullInfo(@RequestParam("searchType") String searchType, @RequestParam("searchKeyword") String searchKeyword) {
-        return SongService.getFullInfo(searchType, searchKeyword);
+    public List<FullSongInfo> getFullInfo(
+        @RequestParam("searchType") String searchType,
+        @RequestParam("searchKeyword") String searchKeyword,
+        @RequestParam("sortBy") String sortBy,
+        @RequestParam("sortDirection") String sortDirection
+    ) {
+        return SongService.getFullInfo(searchType, searchKeyword, sortBy, sortDirection);
     }
     
 }
