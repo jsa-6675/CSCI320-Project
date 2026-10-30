@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.music.entity.Song;
 import com.music.entity.User;
 import com.music.entity.ListensTo;
+import com.music.entity.Playlist;
 import com.music.entity.Rates;
 import com.music.service.userService;
 
@@ -119,11 +120,17 @@ public class userController {
 
     // Login
     // Updates User's lastAccessDate
-   @PutMapping("/login")
-   public boolean login(@RequestParam("username") String username, @RequestParam("password") String password){
+    @PutMapping("/login")
+    public boolean login(@RequestParam("username") String username, @RequestParam("password") String password){
         return userService.login(username, password);
-   }
+    }
 
+   // user playlist
+
+    @GetMapping("/playlist/{id}")
+    public List<Playlist> getUserPlaylists(@PathVariable ("id") long id){
+        return userService.getPlaylistsByUser(id);
+    }   
 }
 
  
