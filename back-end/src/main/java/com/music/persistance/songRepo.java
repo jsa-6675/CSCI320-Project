@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.music.entity.Album;
@@ -23,6 +24,15 @@ public interface songRepo extends JpaRepository<Song, Long> {
 
     @Query("SELECT s FROM Song s WHERE LOWER(s.songName) LIKE LOWER(CONCAT('%', ?1, '%'))")
     List<Song> findSongByName(String name);
+
+    @Query(value = """
+            SELECT DISTINCT s.*
+            FROM Song s
+            INNER JOIN CreateSong cs ON s.songId = cs.songId
+            INNER JOIN Artist a ON cs.artistId = a.artistId
+            WHERE LOWER(a.artistName) LIKE LOWER(CONCAT('%', :authorName, '%'))
+            """, nativeQuery = true)
+    List<Song> findSongsByAuthorName(@Param("authorName") String authorName);
 
     @Modifying
     @Query("DELETE FROM Song s WHERE s.songId = ?1")

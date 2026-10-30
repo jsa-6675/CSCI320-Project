@@ -121,7 +121,7 @@ public class userController {
     // Login
     // Updates User's lastAccessDate
     @PutMapping("/login")
-    public boolean login(@RequestParam("username") String username, @RequestParam("password") String password){
+    public User login(@RequestParam("username") String username, @RequestParam("password") String password){
         return userService.login(username, password);
     }
 
