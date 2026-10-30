@@ -4,11 +4,14 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.music.entity.Album;
 import com.music.entity.Artist;
+import com.music.entity.FullSongInfo;
 import com.music.entity.Genre;
 import com.music.entity.Playlist;
 import com.music.entity.Song;
@@ -204,4 +207,15 @@ public class songService {
         return playlist.get();
     }
 
+    public List<FullSongInfo> getFullInfo(String searchType, String searchKeyword){
+        if (!(searchType.toLowerCase().equals("song") 
+            || searchType.toLowerCase().equals("artist") 
+            || searchType.toLowerCase().equals("album") 
+            || searchType.toLowerCase().equals("genre"))){
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST, "not valid search type: " + searchType);
+        }
+
+        return songRepo.getFullInfo(searchType, searchKeyword);
+    }
 }
