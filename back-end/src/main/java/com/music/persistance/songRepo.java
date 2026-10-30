@@ -19,7 +19,7 @@ public interface songRepo extends JpaRepository<Song, Long> {
     Song findSongById(long id);
 
     @Query("SELECT s FROM Song s WHERE LOWER(s.songName) LIKE LOWER(CONCAT('%', ?1, '%'))")
-    Song findSongByName(String name);
+    List<Song> findSongByName(String name);
 
     @Modifying
     @Query("DELETE FROM Song s WHERE s.songId = ?1")

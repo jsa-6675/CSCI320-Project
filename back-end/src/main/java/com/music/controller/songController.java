@@ -39,7 +39,7 @@ public class songController {
     }
 
     @PostMapping
-    public Song addSong(@RequestBody  Song song){
+    public Song addSong(@RequestBody Song song){
         return SongService.addSong(song);
     }
 
@@ -49,7 +49,7 @@ public class songController {
     }
 
     @GetMapping("/search/{name}")
-    public Song findSongByName(@PathVariable ("name") String name){
+    public List<Song> findSongByName(@PathVariable ("name") String name){
         return SongService.findSongByName(name);
     }
 

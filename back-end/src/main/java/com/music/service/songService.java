@@ -53,7 +53,7 @@ public class songService {
         return songRepo.save(song);
     }
 
-    public Song findSongByName(String name){
+    public List<Song> findSongByName(String name){
         return songRepo.findSongByName(name);
     }
 
