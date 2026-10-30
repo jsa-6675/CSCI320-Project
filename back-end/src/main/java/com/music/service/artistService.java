@@ -13,16 +13,19 @@ import com.music.entity.Artist;
 import com.music.entity.Song;
 import com.music.persistance.albumRepo;
 import com.music.persistance.artistRepo;
+import com.music.persistance.songRepo;
 
 @Service 
 public class artistService {
     private final artistRepo artistRepository;
     private final albumRepo albumRepo;
+    private final songRepo songRepo;
 
     @Autowired 
-    public artistService(artistRepo artistRepository, albumRepo albumRepo){
+    public artistService(artistRepo artistRepository, albumRepo albumRepo, songRepo songRepo){
         this.artistRepository = artistRepository;
         this.albumRepo = albumRepo;
+        this.songRepo = songRepo;
     }
 
     public List<Artist> getArtists() {
@@ -54,14 +57,6 @@ public class artistService {
     public Artist updateArtist(Artist artist){
         return artistRepository.save(artist);
     }
-
-    public List<Song> getSongOfArtist(Long id){
-        if(artistRepository.findById(id).isEmpty()){
-            throw new IllegalStateException("artist not found: "+ id);
-        }
-        return artistRepository.getSongsOfArtist(id);
-    }
-
 
     // Authors Album
 
@@ -96,5 +91,40 @@ public class artistService {
         }
         artistRepository.deleteAlbumFromArtist(albumId, artistId);
         return album.get();
+    }
+
+    // Create Song
+
+    public List<Song> getSongsByArtist(Long id){
+        if(artistRepository.findById(id).isEmpty()){
+            throw new IllegalStateException("artist not found: "+ id);
+        }
+        return artistRepository.getSongsOfArtist(id);
+    }
+
+    @Transactional 
+    public Song addSongToArtist(Long songId, Long artistId){
+        Optional<Song> song = songRepo.findById(songId);
+        Optional<Artist> artist = artistRepository.findById(artistId);
+        if(song.isEmpty()){
+            throw new IllegalStateException("song not found: "+ songId);
+        }else if(artist.isEmpty()){
+            throw new IllegalStateException("artist not found: "+ artistId);
+        }
+        artistRepository.addSongToArtist(songId, artistId);
+        return song.get();
+    }
+
+    @Transactional 
+    public Song removeSongFronmArtist(Long songId, Long artistId){
+        Optional<Song> song = songRepo.findById(songId);
+        Optional<Artist> artist = artistRepository.findById(artistId);
+        if(song.isEmpty()){
+            throw new IllegalStateException("song not found: "+ songId);
+        }else if(artist.isEmpty()){
+            throw new IllegalStateException("artist not found: "+ artistId);
+        }
+        artistRepository.deleteSongFromArtist(songId, artistId);
+        return song.get();
     }
 }

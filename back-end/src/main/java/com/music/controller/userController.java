@@ -1,7 +1,9 @@
 package com.music.controller;
 
+import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.cglib.core.Local;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -12,7 +14,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.music.entity.Song;
 import com.music.entity.User;
+import com.music.entity.ListensTo;
+import com.music.entity.Rates;
 import com.music.service.userService;
 
 @RestController 
@@ -30,13 +35,13 @@ public class userController {
     }
 
     @GetMapping("/{id}")
-    public User getUser(@PathVariable("id") long id){
+    public User getUser(@PathVariable("id") Long id){
         return userService.getUser(id);
     }
 
     @DeleteMapping("/{id}")
-    public User deleteUser(@PathVariable("id") long id){
-        return userService.deletUser(id);
+    public User deleteUser(@PathVariable("id") Long id){
+        return userService.deleteUser(id);
     }
 
     @PostMapping
@@ -49,17 +54,72 @@ public class userController {
         return userService.findUserByEmail(email);
     }
 
+    @GetMapping("/search")
+    public List<User> findEmailContaining(@RequestParam("name") String email){
+        return userService.findEmailContaining(email);
+    }
+
     @PutMapping
     public User updateUser(@RequestBody User user){
         return(userService.updateUser(user));
     }
 
+    // Follows
+    @GetMapping("/user/{id}")
+    public List<User> getUsersFollowingUser(@PathVariable("id") Long id){
+        return userService.getUsersFollowingUser(id);
+    }
+
+    @PostMapping("/user/add/{followedId}/{followerId}")
+    public User addFollower(@PathVariable("followedId") Long followedId, @PathVariable("followerId")Long followerId){
+        return userService.addFollower(followedId, followerId);
+    }
+
+    @DeleteMapping("/user/delete/{followedId}/{followerId}")
+    public User deleteFollower(@PathVariable("followedId") Long followedId, @PathVariable("followerId")Long followerId){
+        return userService.deleteFollower(followedId, followerId);
+    }
+
+    // ListensTo
+    @GetMapping("/song/listens/{id}")
+    public List<ListensTo> getListenedSongs(@PathVariable("id") Long id){
+        return userService.getListenedSongs(id);
+    }
+
+    @PostMapping("/song/add/{userId}/{songId}")
+    public Song addListenedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
+        return userService.addListenedSong(userId, songId);
+    }
+
+    @DeleteMapping("/song/listens/{userId}/{songId}")
+    public Song deleteListenedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
+        return userService.deleteListenedSong(userId, songId);
+    }
+
+    // Rates
+    @GetMapping("/song/rates/{id}")
+    public List<Rates> getRatedSongs(@PathVariable("id") Long id){
+        return userService.getRatedSongs(id);
+    }
+
+    @PostMapping("/song/add/{userId}/{songId}/{rating}")
+    public Song addRatedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId, @PathVariable("rating") Long rating){
+        return userService.addRatedSong(userId, songId, rating.shortValue());
+    }
+
+    @DeleteMapping("/song/rates/{userId}/{songId}")
+    public Song deleteRatedSong(@PathVariable("userId") Long userId, @PathVariable("songId")Long songId){
+        return userService.deleteRatedSong(userId, songId);
+    }
+    
     @GetMapping("/username/{username}")
     public User findUserByUsername(@PathVariable("username") String username){
         return userService.findUserByUsername(username);
     }
 
-   @PostMapping("/login")
+    // Login
+    // Updates User's lastAccessDate
+   @PutMapping("/login")
    public boolean login(@RequestParam("username") String username, @RequestParam("password") String password){
         return userService.login(username, password);
    }
