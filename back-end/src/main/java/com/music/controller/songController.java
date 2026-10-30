@@ -15,10 +15,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.music.entity.Album;
 import com.music.entity.Artist;
+import com.music.entity.FullSongInfo;
 import com.music.entity.Genre;
 import com.music.entity.Playlist;
 import com.music.entity.Song;
 import com.music.service.songService;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/song")
@@ -132,4 +135,15 @@ public class songController {
     public Playlist removePlaylistToSong(@PathVariable("playlistId") Long playlistId, @PathVariable("songId")Long songId){
         return SongService.removePlaylistFromSong(songId, playlistId);
     }
+
+    @GetMapping("/fullinfo")
+    public List<FullSongInfo> getFullInfo(
+        @RequestParam("searchType") String searchType,
+        @RequestParam("searchKeyword") String searchKeyword,
+        @RequestParam("sortBy") String sortBy,
+        @RequestParam("sortDirection") String sortDirection
+    ) {
+        return SongService.getFullInfo(searchType, searchKeyword, sortBy, sortDirection);
+    }
+    
 }
