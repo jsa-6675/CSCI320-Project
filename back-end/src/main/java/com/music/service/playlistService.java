@@ -1,14 +1,15 @@
 package com.music.service;
 
 import com.music.entity.Playlist;
-import org.hibernate.boot.internal.Abstract;
+import com.music.entity.Song;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.beans.Transient;
 import java.util.List;
+import java.util.Optional;
 
 import com.music.persistance.playlistRepo;
+import com.music.persistance.songRepo;
 
 import jakarta.transaction.Transactional;
 import com.music.persistance.userRepo;
@@ -18,11 +19,13 @@ import com.music.entity.User;
 public class playlistService {
     private final playlistRepo playlistRepo;
     private userRepo userRepo;
+    private songRepo songRepo;
 
     @Autowired 
-    public playlistService(playlistRepo playlistRepo, userRepo userRepo){
+    public playlistService(playlistRepo playlistRepo, userRepo userRepo, songRepo songRepo){
         this.playlistRepo = playlistRepo;
         this.userRepo = userRepo;
+        this.songRepo = songRepo;
     }
 
     public List<Playlist> getPlaylists(){
@@ -69,5 +72,40 @@ public class playlistService {
 
     public Playlist updatePlaylist(Playlist playlist){
         return playlistRepo.save(playlist);
+    }
+
+    // Playlist Contains Song
+
+    public List<Song> getSongsOnPlaylist(Long id){
+        if(playlistRepo.findById(id).isEmpty()){
+            throw new IllegalStateException("playlist not found: "+ id);
+        }
+        return playlistRepo.getSongsInPlaylist(id);
+    }
+
+    @Transactional 
+    public Song addSongToPlaylist(Long songId, Long playlistId){
+        Optional<Song> song = songRepo.findById(songId);
+        Optional<Playlist> playlist = playlistRepo.findById(playlistId);
+        if(song.isEmpty()){
+            throw new IllegalStateException("song not found: "+ songId);
+        }else if(playlist.isEmpty()){
+            throw new IllegalStateException("playlist not found: "+ playlistId);
+        }
+        playlistRepo.addSongToPlaylist(playlistId, songId);
+        return song.get();
+    }
+
+    @Transactional 
+    public Song removeSongFromPlaylist(Long songId, Long playlistId){
+        Optional<Song> song = songRepo.findById(songId);
+        Optional<Playlist> playlist = playlistRepo.findById(playlistId);
+        if(song.isEmpty()){
+            throw new IllegalStateException("song not found: "+ songId);
+        }else if(playlist.isEmpty()){
+            throw new IllegalStateException("playlist not found: "+ playlistId);
+        }
+        playlistRepo.deleteSongFromPlaylist(playlistId, songId);
+        return song.get();
     }
 }

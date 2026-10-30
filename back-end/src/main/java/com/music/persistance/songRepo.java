@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 import com.music.entity.Album;
 import com.music.entity.Artist;
 import com.music.entity.Genre;
+import com.music.entity.Playlist;
 import com.music.entity.Song;
 
 @Repository
@@ -73,4 +74,17 @@ public interface songRepo extends JpaRepository<Song, Long> {
     @Modifying 
     @Query(value = "DELETE FROM CreateSong cs WHERE cs.artistId = ?2 AND cs.songId = ?1", nativeQuery=true)
     void deleteSongFromArtist(long songId, long artistId);
+
+    // PlaylistContainsSong
+
+    @Query(value="SELECT p.* FROM Playlist p INNER JOIN PlaylistContainsSong pcs ON p.playlistId = pcs.playlistId INNER JOIN Song s ON pcs.songId = s.songId WHERE pcs.songId = ?1;", nativeQuery=true)
+    List<Playlist> getPlaylistsContainingSong(long songId);
+
+    @Modifying
+    @Query(value = "INSERT INTO PlaylistContainsSong (playlistId, songId) VALUES (?1, ?2)", nativeQuery=true)
+    void addPlaylistToSong(long playlistId, long songId);
+
+    @Modifying 
+    @Query(value = "DELETE FROM PlaylistContainsSong pcs WHERE pcs.songId = ?2 AND pcs.playlistId = ?1", nativeQuery=true)
+    void deletePlaylistFromSong(long playlistId, long songId);    
 }
