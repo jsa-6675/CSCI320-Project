@@ -130,7 +130,7 @@ public class userController {
     @GetMapping("/playlist/{id}")
     public List<Playlist> getUserPlaylists(@PathVariable ("id") long id){
         return userService.getPlaylistsByUser(id);
-    }   
+    }
 }
 
  

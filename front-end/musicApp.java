@@ -411,11 +411,12 @@ public class musicApp {
                         + formatDuration(getTotalLength(songs)));
             }
             System.out.println("P. Play entire playlist");
+            System.out.println("S. Play a single song");
             System.out.println("A. Add a song");
             System.out.println("L. Add all songs from an album");
             System.out.println("D. Delete a song");
             System.out.println("0. Back");
-            System.out.print("Choose a song to play or an action: ");
+            System.out.print("Choose an action: ");
 
             String choice = scanner.nextLine().trim();
             if (choice.equals("0")) {
@@ -423,6 +424,24 @@ public class musicApp {
             }
             if (choice.equalsIgnoreCase("P")) {
                 playPlaylist(client, songs);
+                continue;
+            }
+            if (choice.equalsIgnoreCase("S")) {
+                if (songs.isEmpty()) {
+                    System.out.println("This playlist has no songs to play.");
+                    continue;
+                }
+                System.out.print("Enter the index of the song to play: ");
+                try {
+                    int songChoice = Integer.parseInt(scanner.nextLine().trim());
+                    if (songChoice < 1 || songChoice > songs.size()) {
+                        System.out.println("Please choose a song index from the list.");
+                        continue;
+                    }
+                    playSong(client, songs.get(songChoice - 1));
+                } catch (NumberFormatException e) {
+                    System.out.println("Please enter a valid song index.");
+                }
                 continue;
             }
             if (choice.equalsIgnoreCase("A")) {
@@ -437,16 +456,7 @@ public class musicApp {
                 deleteSongFromPlaylist(scanner, client, playlistId, songs);
                 continue;
             }
-            try {
-                int songChoice = Integer.parseInt(choice);
-                if (songChoice < 1 || songChoice > songs.size()) {
-                    System.out.println("Please choose a song or action from the list.");
-                    continue;
-                }
-                playSong(client, songs.get(songChoice - 1));
-            } catch (NumberFormatException e) {
-                System.out.println("Please choose a song or action from the list.");
-            }
+            System.out.println("Please choose an action from the list.");
         }
     }
 
