@@ -40,7 +40,7 @@ public interface artistRepo extends JpaRepository<Artist, Long>{
     // AuthorsAlbum
     
     @Query(value="SELECT al.* FROM Album al INNER JOIN AuthorsAlbum aa ON al.albumId = aa.albumId INNER JOIN Artist ar ON aa.artistId = ar.artistId WHERE aa.artistId = ?1;", nativeQuery=true)
-    List<Album> getAlbumssOfArtist(long artistId);
+    List<Album> getAlbumsOfArtist(long artistId);
 
     @Modifying
     @Query(value = "INSERT INTO AuthorsAlbum (albumId, artistId) VALUES (?1, ?2)", nativeQuery=true)
