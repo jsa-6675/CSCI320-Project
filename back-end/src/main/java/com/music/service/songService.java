@@ -15,22 +15,22 @@ import com.music.entity.FullSongInfo;
 import com.music.entity.Genre;
 import com.music.entity.Playlist;
 import com.music.entity.Song;
-import com.music.persistance.albumRepo;
-import com.music.persistance.artistRepo;
-import com.music.persistance.genreRepo;
-import com.music.persistance.playlistRepo;
-import com.music.persistance.songRepo;
+import com.music.persistance.AlbumRepo;
+import com.music.persistance.ArtistRepo;
+import com.music.persistance.GenreRepo;
+import com.music.persistance.PlaylistRepo;
+import com.music.persistance.SongRepo;
 
 @Service
-public class songService {
-    private final songRepo songRepo;
-    private final genreRepo genreRepo;
-    private final albumRepo albumRepo;
-    private final artistRepo artistRepo;
-    private final playlistRepo playlistRepo;
+public class SongService {
+    private final SongRepo songRepo;
+    private final GenreRepo genreRepo;
+    private final AlbumRepo albumRepo;
+    private final ArtistRepo artistRepo;
+    private final PlaylistRepo playlistRepo;
 
     @Autowired
-    public songService(songRepo songRepo, genreRepo genreRepo, albumRepo albumRepo, artistRepo artistRepo, playlistRepo playlistRepo) {
+    public SongService(SongRepo songRepo, GenreRepo genreRepo, AlbumRepo albumRepo, ArtistRepo artistRepo, PlaylistRepo playlistRepo) {
         this.songRepo = songRepo;
         this.genreRepo = genreRepo;
         this.albumRepo = albumRepo;

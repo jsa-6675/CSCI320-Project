@@ -1,8 +1,5 @@
 package com.music.entity;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -47,7 +44,4 @@ public class Playlist{
     public Long getUserId(){
         return userId;
     }
-
-   
 }
-    

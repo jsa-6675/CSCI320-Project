@@ -12,7 +12,7 @@ import com.music.entity.Genre;
 import com.music.entity.Song;
 
 @Repository 
-public interface genreRepo extends JpaRepository<Genre,Long>{
+public interface GenreRepo extends JpaRepository<Genre,Long>{
     
     // Main Genre
 

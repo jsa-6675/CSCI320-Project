@@ -2,34 +2,29 @@ package com.music.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 
-import com.music.persistance.songRepo;
+import com.music.persistance.SongRepo;
 import com.music.entity.User;
-import com.music.persistance.userRepo;
+import com.music.persistance.UserRepo;
 
 import jakarta.transaction.Transactional;
 
-import com.music.entity.Genre;
 import com.music.entity.ListensTo;
 import com.music.entity.Playlist;
 import com.music.entity.Rates;
 import com.music.entity.Song;
-import com.music.entity.User;
 
 import java.time.LocalDate;
-import java.util.List;
 import java.util.Optional;
 
-import java.time.LocalDate;
 @Service 
-public class userService {
-    private final userRepo userRepo;
-    private final songRepo songRepo;
+public class UserService {
+    private final UserRepo userRepo;
+    private final SongRepo songRepo;
 
     @Autowired
-    public userService(userRepo userRepo, songRepo songRepo){
+    public UserService(UserRepo userRepo, SongRepo songRepo){
         this.userRepo = userRepo;
         this.songRepo = songRepo;
     }

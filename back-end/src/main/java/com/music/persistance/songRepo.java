@@ -17,7 +17,7 @@ import com.music.entity.Rates;
 import com.music.entity.Song;
 
 @Repository
-public interface songRepo extends JpaRepository<Song, Long> {
+public interface SongRepo extends JpaRepository<Song, Long> {
 
     @Query("SELECT s FROM Song s WHERE s.songId = ?1")
     Song findSongById(long id);

@@ -10,7 +10,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
-public interface artistRepo extends JpaRepository<Artist, Long>{
+public interface ArtistRepo extends JpaRepository<Artist, Long>{
     @Query("SELECT a FROM Artist a WHERE a.artistId = ?1")
     Optional<Artist> findArtistById(long id);
 
