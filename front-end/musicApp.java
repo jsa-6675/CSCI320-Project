@@ -411,11 +411,12 @@ public class musicApp {
                         + formatDuration(getTotalLength(songs)));
             }
             System.out.println("P. Play entire playlist");
+            System.out.println("S. Play a single song");
             System.out.println("A. Add a song");
             System.out.println("L. Add all songs from an album");
             System.out.println("D. Delete a song");
             System.out.println("0. Back");
-            System.out.print("Choose a song to play or an action: ");
+            System.out.print("Choose an action: ");
 
             String choice = scanner.nextLine().trim();
             if (choice.equals("0")) {
@@ -423,6 +424,24 @@ public class musicApp {
             }
             if (choice.equalsIgnoreCase("P")) {
                 playPlaylist(client, songs);
+                continue;
+            }
+            if (choice.equalsIgnoreCase("S")) {
+                if (songs.isEmpty()) {
+                    System.out.println("This playlist has no songs to play.");
+                    continue;
+                }
+                System.out.print("Enter the index of the song to play: ");
+                try {
+                    int songChoice = Integer.parseInt(scanner.nextLine().trim());
+                    if (songChoice < 1 || songChoice > songs.size()) {
+                        System.out.println("Please choose a song index from the list.");
+                        continue;
+                    }
+                    playSong(client, songs.get(songChoice - 1));
+                } catch (NumberFormatException e) {
+                    System.out.println("Please enter a valid song index.");
+                }
                 continue;
             }
             if (choice.equalsIgnoreCase("A")) {
@@ -437,16 +456,7 @@ public class musicApp {
                 deleteSongFromPlaylist(scanner, client, playlistId, songs);
                 continue;
             }
-            try {
-                int songChoice = Integer.parseInt(choice);
-                if (songChoice < 1 || songChoice > songs.size()) {
-                    System.out.println("Please choose a song or action from the list.");
-                    continue;
-                }
-                playSong(client, songs.get(songChoice - 1));
-            } catch (NumberFormatException e) {
-                System.out.println("Please choose a song or action from the list.");
-            }
+            System.out.println("Please choose an action from the list.");
         }
     }
 
@@ -949,40 +959,66 @@ public class musicApp {
     }
 
     public static void displaySearch(HttpClient client, Scanner in) {
-        String searchType = "song";
-        System.out.print("Enter a song name to search for: ");
+        System.out.println("\nSearch by?");
+        System.out.println("1. Song");
+        System.out.println("2. Artist");
+        System.out.println("3. Genre");
+        System.out.println("4. Album");
+        System.out.println("0. Back");
+
+        String searchType;
+        String searchLabel;
+        switch (in.nextLine().trim()) {
+            case "1":
+                searchType = "song";
+                searchLabel = "song name";
+                break;
+            case "2":
+                searchType = "artist";
+                searchLabel = "artist name";
+                break;
+            case "3":
+                searchType = "genre";
+                searchLabel = "genre name";
+                break;
+            case "4":
+                searchType = "album";
+                searchLabel = "album name";
+                break;
+            default:
+                return;
+        }
+
+        System.out.print("Enter the " + searchLabel + " to search for: ");
         String searchInfo = in.nextLine().trim();
         if (searchInfo.isEmpty()) {
             System.out.println("Please enter something to search for.");
             return;
         }
 
-        if (!runSongSearch(client, searchType, searchInfo, "default", "ASC")) {
-            return;
-        }
-
-        System.out.println("\nSort by?");
-        System.out.println("1. Default");
-        System.out.println("2. Song name");
-        System.out.println("3. Artist name");
-        System.out.println("4. Genre name");
-        System.out.println("5. Release date");
-        System.out.println("0. Back");
-        String sortType = switch (in.nextLine().trim()) {
-            case "1" -> "default";
-            case "2" -> "song";
-            case "3" -> "artist";
-            case "4" -> "genre";
-            case "5" -> "releasedate";
-            default -> null;
-        };
-        if (sortType == null) {
-            return;
-        }
-
+        String sortType = "default";
         String sortOrder = "ASC";
         while (!Thread.currentThread().isInterrupted()) {
             if (!runSongSearch(client, searchType, searchInfo, sortType, sortOrder)) {
+                return;
+            }
+
+            System.out.println("\nSort by?");
+            System.out.println("1. Default");
+            System.out.println("2. Song name");
+            System.out.println("3. Artist name");
+            System.out.println("4. Genre name");
+            System.out.println("5. Release date");
+            System.out.println("0. Back");
+            sortType = switch (in.nextLine().trim()) {
+                case "1" -> "default";
+                case "2" -> "song";
+                case "3" -> "artist";
+                case "4" -> "genre";
+                case "5" -> "releasedate";
+                default -> null;
+            };
+            if (sortType == null) {
                 return;
             }
 

@@ -64,7 +64,7 @@ public class artistService {
         if(artistRepository.findById(id).isEmpty()){
             throw new IllegalStateException("artist not found: "+ id);
         }
-        return artistRepository.getAlbumssOfArtist(id);
+        return artistRepository.getAlbumsOfArtist(id);
     }
 
     @Transactional 
