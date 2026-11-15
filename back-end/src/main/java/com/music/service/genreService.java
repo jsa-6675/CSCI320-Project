@@ -9,21 +9,21 @@ import org.springframework.stereotype.Service;
 import com.music.entity.Album;
 import com.music.entity.Genre;
 import com.music.entity.Song;
-import com.music.persistance.AlbumRepo;
-import com.music.persistance.GenreRepo;
-import com.music.persistance.SongRepo;
+import com.music.persistance.albumRepo;
+import com.music.persistance.genreRepo;
+import com.music.persistance.songRepo;
 
 import jakarta.transaction.Transactional;
 
 @Service 
-public class GenreService {
+public class genreService {
     
-    private final GenreRepo genreRepo;
-    private final SongRepo songRepo;
-    private final AlbumRepo albumRepo;
+    private final genreRepo genreRepo;
+    private final songRepo songRepo;
+    private final albumRepo albumRepo;
 
     @Autowired 
-    public GenreService(GenreRepo genreRepo, SongRepo songRepo, AlbumRepo albumRepo){
+    public genreService(genreRepo genreRepo, songRepo songRepo, albumRepo albumRepo){
         this.genreRepo = genreRepo;
         this.songRepo = songRepo;
         this.albumRepo = albumRepo;

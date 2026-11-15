@@ -10,21 +10,21 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import com.music.service.PlaylistService;
+import com.music.service.playlistService;
 import java.util.List;
 import com.music.entity.Playlist;
 import com.music.entity.Song;
-import com.music.service.UserService;
+import com.music.service.userService;
 
 
 @RestController 
 @RequestMapping("/playlist")
-public class PlaylistController{
-    private final PlaylistService playlistService;
+public class playlistController{
+    private final playlistService playlistService;
 
 
     @Autowired
-    public PlaylistController(PlaylistService playlistService, UserService userService){
+    public playlistController(playlistService playlistService, userService userService){
         this.playlistService = playlistService;
     }
 

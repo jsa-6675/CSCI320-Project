@@ -16,7 +16,7 @@ import com.music.entity.User;
 
 
 @Repository 
-public interface UserRepo extends JpaRepository<User, Long>{
+public interface userRepo extends JpaRepository<User, Long>{
     @Query("SELECT u FROM User u WHERE u.userId = ?1")
     User findUserbyId(long id);
 

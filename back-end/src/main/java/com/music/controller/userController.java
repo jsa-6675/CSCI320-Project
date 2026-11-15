@@ -16,17 +16,17 @@ import com.music.entity.ListensTo;
 import com.music.entity.Playlist;
 import com.music.entity.Rates;
 
-import com.music.service.UserService;
+import com.music.service.userService;
 
 import com.music.entity.Song;
 import com.music.entity.User;
 
 @RestController 
 @RequestMapping("/user")
-public class UserController {
-   private UserService userService;
+public class userController {
+   private userService userService;
 
-    public UserController(UserService userService){
+    public userController(userService userService){
         this.userService = userService;
     }
 

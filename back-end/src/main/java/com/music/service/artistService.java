@@ -11,18 +11,18 @@ import org.springframework.transaction.annotation.Transactional;
 import com.music.entity.Album;
 import com.music.entity.Artist;
 import com.music.entity.Song;
-import com.music.persistance.AlbumRepo;
-import com.music.persistance.ArtistRepo;
-import com.music.persistance.SongRepo;
+import com.music.persistance.albumRepo;
+import com.music.persistance.artistRepo;
+import com.music.persistance.songRepo;
 
 @Service 
-public class ArtistService {
-    private final ArtistRepo artistRepository;
-    private final AlbumRepo albumRepo;
-    private final SongRepo songRepo;
+public class artistService {
+    private final artistRepo artistRepository;
+    private final albumRepo albumRepo;
+    private final songRepo songRepo;
 
     @Autowired 
-    public ArtistService(ArtistRepo artistRepository, AlbumRepo albumRepo, SongRepo songRepo){
+    public artistService(artistRepo artistRepository, albumRepo albumRepo, songRepo songRepo){
         this.artistRepository = artistRepository;
         this.albumRepo = albumRepo;
         this.songRepo = songRepo;

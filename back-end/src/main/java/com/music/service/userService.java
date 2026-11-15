@@ -6,9 +6,9 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.music.persistance.SongRepo;
+import com.music.persistance.songRepo;
 import com.music.entity.User;
-import com.music.persistance.UserRepo;
+import com.music.persistance.userRepo;
 
 import jakarta.transaction.Transactional;
 
@@ -24,12 +24,12 @@ import java.util.Optional;
 
 import jakarta.transaction.Transactional;
 @Service 
-public class UserService {
-    private final UserRepo userRepo;
-    private final SongRepo songRepo;
+public class userService {
+    private final userRepo userRepo;
+    private final songRepo songRepo;
 
     @Autowired
-    public UserService(UserRepo userRepo, SongRepo songRepo){
+    public userService(userRepo userRepo, songRepo songRepo){
         this.userRepo = userRepo;
         this.songRepo = songRepo;
     }

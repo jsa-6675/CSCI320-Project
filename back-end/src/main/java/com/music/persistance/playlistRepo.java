@@ -11,7 +11,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 @Repository 
-public interface PlaylistRepo extends JpaRepository<Playlist, Long>{
+public interface playlistRepo extends JpaRepository<Playlist, Long>{
 
     @Query("SELECT p FROM Playlist p WHERE p.playlistName = ?1")
     Playlist findPlaylistByName(String name);

@@ -17,15 +17,15 @@ import com.music.entity.Album;
 import com.music.entity.Artist;
 import com.music.entity.Genre;
 import com.music.entity.Song;
-import com.music.service.AlbumService;
+import com.music.service.albumService;
 
 @RestController 
 @RequestMapping("/album")
-public class AlbumController {
-    private final AlbumService albumService;
+public class albumController {
+    private final albumService albumService;
 
     @Autowired 
-    public AlbumController(AlbumService albumService){
+    public albumController(albumService albumService){
         this.albumService = albumService;
     }
 

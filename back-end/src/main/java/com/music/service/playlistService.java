@@ -8,21 +8,21 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-import com.music.persistance.PlaylistRepo;
-import com.music.persistance.SongRepo;
+import com.music.persistance.playlistRepo;
+import com.music.persistance.songRepo;
 
 import jakarta.transaction.Transactional;
-import com.music.persistance.UserRepo;
+import com.music.persistance.userRepo;
 import com.music.entity.User;
 
 @Service 
-public class PlaylistService {
-    private final PlaylistRepo playlistRepo;
-    private UserRepo userRepo;
-    private SongRepo songRepo;
+public class playlistService {
+    private final playlistRepo playlistRepo;
+    private userRepo userRepo;
+    private songRepo songRepo;
 
     @Autowired 
-    public PlaylistService(PlaylistRepo playlistRepo, UserRepo userRepo, SongRepo songRepo){
+    public playlistService(playlistRepo playlistRepo, userRepo userRepo, songRepo songRepo){
         this.playlistRepo = playlistRepo;
         this.userRepo = userRepo;
         this.songRepo = songRepo;

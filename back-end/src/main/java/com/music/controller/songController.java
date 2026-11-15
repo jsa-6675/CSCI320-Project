@@ -19,16 +19,16 @@ import com.music.entity.FullSongInfo;
 import com.music.entity.Genre;
 import com.music.entity.Playlist;
 import com.music.entity.Song;
-import com.music.service.SongService;
+import com.music.service.songService;
 
 
 @RestController
 @RequestMapping("/song")
-public class SongController {
-    private final SongService SongService;
+public class songController {
+    private final songService SongService;
 
     @Autowired
-    public SongController(SongService SongService) {
+    public songController(songService SongService) {
         this.SongService = SongService;
     }
 
