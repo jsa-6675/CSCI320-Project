@@ -43,7 +43,8 @@ public class PlaylistMenu {
     public static void playlist(Scanner scanner){
         System.out.println("\n1. edit playlist");
         System.out.println("2. Show all Playlist");
-        System.out.println("3. back");
+        System.out.println("3. Delete playlist");
+        System.out.println("4. back");
         String choice = scanner.nextLine();
 
         switch(choice){
@@ -55,6 +56,9 @@ public class PlaylistMenu {
 
                 break;
             case "3":
+                deletePlaylist(scanner);
+                break;
+            case "4":
                 return;
         }
     }
@@ -124,6 +128,61 @@ public class PlaylistMenu {
         }
     }
 
+    public static void deletePlaylist(Scanner scanner) {
+        if (AuthService.getUserId() == null) {
+            System.out.println("Please log in to delete a playlist.");
+            return;
+        }
+
+        try {
+            HttpClient client = HttpClient.newHttpClient();
+            JsonNode playlists = getUserPlaylists(client);
+            if (playlists.isEmpty()) {
+                System.out.println("You do not have any playlists to delete.");
+                return;
+            }
+
+            System.out.println("\n=== Choose a playlist to delete ===");
+            for (int i = 0; i < playlists.size(); i++) {
+                System.out.println((i + 1) + ". " + playlists.get(i).path("playlistName").asString());
+            }
+            System.out.println("0. Back");
+            System.out.print("Choose a playlist: ");
+
+            int choice = readNumber(scanner);
+            if (choice == 0) {
+                return;
+            }
+            if (choice < 1 || choice > playlists.size()) {
+                System.out.println("Please choose a playlist from the list.");
+                return;
+            }
+
+            JsonNode selectedPlaylist = playlists.get(choice - 1);
+            long playlistId = selectedPlaylist.path("playlistId").longValue();
+            String playlistName = selectedPlaylist.path("playlistName").asString();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(BASE_URL + "/playlist/" + playlistId))
+                    .DELETE()
+                    .build();
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() == 200 || response.statusCode() == 204) {
+                System.out.println("Deleted playlist: " + playlistName);
+            } else if (response.statusCode() == 404) {
+                System.out.println("That playlist no longer exists.");
+            } else {
+                System.out.println("Could not delete playlist. HTTP " + response.statusCode());
+            }
+        } catch (JacksonException e) {
+            System.out.println("Could not read the playlist response.");
+        } catch (IOException e) {
+            System.out.println("Delete playlist request failed: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
     public static void  getPlaylist(Scanner scanner){
         if (AuthService.getUserId() == null) {
             System.out.println("Please log in to view your playlists.");
@@ -184,14 +243,39 @@ public class PlaylistMenu {
                 System.out.println("Total: " + songs.size() + " songs | "
                         + formatDuration(getTotalLength(songs)));
             }
+            System.out.println("P. Play entire playlist");
+            System.out.println("S. Play a single song");
             System.out.println("A. Add a song");
             System.out.println("L. Add all songs from an album");
+            System.out.println("D. Delete a song");
             System.out.println("0. Back");
-            System.out.print("Choose a song to play or an action: ");
+            System.out.print("Choose an action: ");
 
             String choice = scanner.nextLine().trim();
             if (choice.equals("0")) {
                 return;
+            }
+            if (choice.equalsIgnoreCase("P")) {
+                playPlaylist(client, songs);
+                continue;
+            }
+            if (choice.equalsIgnoreCase("S")) {
+                if (songs.isEmpty()) {
+                    System.out.println("This playlist has no songs to play.");
+                    continue;
+                }
+                System.out.print("Enter the index of the song to play: ");
+                try {
+                    int songChoice = Integer.parseInt(scanner.nextLine().trim());
+                    if (songChoice < 1 || songChoice > songs.size()) {
+                        System.out.println("Please choose a song index from the list.");
+                        continue;
+                    }
+                    playSong(client, songs.get(songChoice - 1));
+                } catch (NumberFormatException e) {
+                    System.out.println("Please enter a valid song index.");
+                }
+                continue;
             }
             if (choice.equalsIgnoreCase("A")) {
                 addSongToPlaylist(scanner, client, playlistId, songs);
@@ -201,16 +285,11 @@ public class PlaylistMenu {
                 addAlbumToPlaylist(scanner, client, playlistId, songs);
                 continue;
             }
-            try {
-                int songChoice = Integer.parseInt(choice);
-                if (songChoice < 1 || songChoice > songs.size()) {
-                    System.out.println("Please choose a song or action from the list.");
-                    continue;
-                }
-                playSong(client, songs.get(songChoice - 1));
-            } catch (NumberFormatException e) {
-                System.out.println("Please choose a song or action from the list.");
+            if (choice.equalsIgnoreCase("D")) {
+                deleteSongFromPlaylist(scanner, client, playlistId, songs);
+                continue;
             }
+            System.out.println("Please choose an action from the list.");
         }
     }
 
@@ -282,6 +361,35 @@ public class PlaylistMenu {
                 + (failed == 0 ? "." : ", " + failed + " failed."));
     }
 
+    private static void deleteSongFromPlaylist(Scanner scanner, HttpClient client, long playlistId,
+            JsonNode currentSongs) throws IOException, InterruptedException {
+        if (currentSongs.isEmpty()) {
+            System.out.println("This playlist has no songs to delete.");
+            return;
+        }
+
+        System.out.println("\n=== Choose a song to delete ===");
+        JsonNode song = chooseItem(scanner, currentSongs, "songName", "song");
+        if (song == null) {
+            return;
+        }
+
+        long songId = song.path("songId").longValue();
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + "/playlist/song/delete/" + playlistId + "/" + songId))
+                .DELETE()
+                .build();
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+        if (response.statusCode() == 200 || response.statusCode() == 204) {
+            System.out.println(song.path("songName").asString("Song") + " was deleted from the playlist.");
+        } else if (response.statusCode() == 404) {
+            System.out.println("That song or playlist no longer exists.");
+        } else {
+            System.out.println("Could not delete song from playlist. HTTP " + response.statusCode());
+        }
+    }
+
     private static void playSong(HttpClient client, JsonNode song) throws IOException, InterruptedException {
         long songId = song.path("songId").longValue();
         HttpRequest request = HttpRequest.newBuilder()
@@ -293,6 +401,19 @@ public class PlaylistMenu {
             System.out.println("Playing: " + song.path("songName").asString());
         } else {
             System.out.println("Could not play song. HTTP " + response.statusCode());
+        }
+    }
+
+    private static void playPlaylist(HttpClient client, JsonNode songs)
+            throws IOException, InterruptedException {
+        if (songs.isEmpty()) {
+            System.out.println("This playlist has no songs to play.");
+            return;
+        }
+
+        System.out.println("Playing entire playlist:");
+        for (JsonNode song : songs) {
+            playSong(client, song);
         }
     }
 
@@ -437,9 +558,7 @@ public class PlaylistMenu {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() == 200 || response.statusCode() == 201) {
                 System.out.println("Playlist created successfully!");
-                if (!response.body().isBlank()) {
-                    System.out.println(JSON.readTree(response.body()).toPrettyString());
-                }
+
             } else {
                 System.out.println("Could not create playlist. HTTP " + response.statusCode());
             }
@@ -449,17 +568,6 @@ public class PlaylistMenu {
             System.out.println("Playlist request failed: " + e.getMessage());
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-        }
-    }
-
-    public void playSong(Scanner scanner) {
-
-        System.out.println("Play song?y/n");
-        String choice = scanner.nextLine();
-        switch (choice) {
-            case "y":
-                // to-do: update last listend date of song
-                return;
         }
     }
 }

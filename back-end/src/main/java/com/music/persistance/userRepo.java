@@ -42,6 +42,11 @@ public interface userRepo extends JpaRepository<User, Long>{
     @Query(value = "DELETE FROM Follows f WHERE f.followedId = ?1 AND f.followerId = ?2", nativeQuery=true)
     void deleteFollower(long followedId, long followerId);
 
+    @Query(value="SELECT COUNT(*) FROM Follows f WHERE f.followedId = ?1",nativeQuery=true)
+    int getNumberOfFollowers(long followedId);
+
+    @Query(value = "SELECT COUNT(*) FROM Follows f WHERE f.followerId = ?1", nativeQuery=true)
+    int getNumberOfFollowing(long followerId);
 
     // Listens
     @Query(value = """
@@ -85,7 +90,7 @@ public interface userRepo extends JpaRepository<User, Long>{
     String findPasswordByUsername(@Param ("username")String username);
 
     // get all Playlists of a user
-    @Query(value = "SELECT p.* FROM Playlist p WHERE p.userId = ?1", nativeQuery = true)
+    @Query(value = "SELECT p.* FROM Playlist p WHERE p.userId = ?1 ORDER BY p.playlistName ASC", nativeQuery = true)
     List<Playlist> findPlaylistsOfuser(long userId);
     
 }

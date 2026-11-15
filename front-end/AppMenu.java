@@ -82,7 +82,7 @@ public class AppMenu {
                     PlaylistMenu.collections(scanner);
                     break;
                 case "3":
-                    UserMenu.followUsers(scanner);
+                    UserMenu.users(scanner);
                     break;
                 case "4":
                     return;
