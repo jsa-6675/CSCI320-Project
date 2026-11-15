@@ -145,4 +145,8 @@ public class songController {
         return SongService.getFullInfo(searchType, searchKeyword, sortBy, sortDirection);
     }
     
+    @GetMapping("/popular")
+    public List<Song> getPopularSongs(){
+        return SongService.getPopularSongs();
+    }
 }
