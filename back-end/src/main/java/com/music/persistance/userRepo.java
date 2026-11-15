@@ -42,6 +42,11 @@ public interface UserRepo extends JpaRepository<User, Long>{
     @Query(value = "DELETE FROM Follows f WHERE f.followedId = ?1 AND f.followerId = ?2", nativeQuery=true)
     void deleteFollower(long followedId, long followerId);
 
+    @Query(value="SELECT COUNT(*) FROM Follows f WHERE f.followedId = ?1",nativeQuery=true)
+    int getNumberOfFollowers(long followedId);
+
+    @Query(value = "SELECT COUNT(*) FROM Follows f WHERE f.followerId = ?1", nativeQuery=true)
+    int getNumberOfFollowing(long followerId);
 
     // Listens
     @Query(value = """

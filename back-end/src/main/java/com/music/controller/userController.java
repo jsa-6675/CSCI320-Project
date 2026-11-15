@@ -12,12 +12,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.music.entity.Song;
-import com.music.entity.User;
 import com.music.entity.ListensTo;
 import com.music.entity.Playlist;
 import com.music.entity.Rates;
+
 import com.music.service.UserService;
+
+import com.music.entity.Song;
+import com.music.entity.User;
 
 @RestController 
 @RequestMapping("/user")
@@ -77,6 +79,16 @@ public class UserController {
     @DeleteMapping("/user/delete/{followedId}/{followerId}")
     public User deleteFollower(@PathVariable("followedId") Long followedId, @PathVariable("followerId")Long followerId){
         return userService.deleteFollower(followedId, followerId);
+    }
+
+    @GetMapping ("/follows/{id}")
+    public Integer getNumberOfFollowing(@PathVariable ("id") Long id){
+        return userService.getNumberOfFollowing(id);
+    }
+
+    @GetMapping ("/followers/{id}")
+    public Integer getNumberOfFollowers(@PathVariable ("id") Long id){
+        return userService.getNumberOfFollowers(id);
     }
 
     // ListensTo
