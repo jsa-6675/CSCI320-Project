@@ -1,12 +1,10 @@
 import java.io.IOException;
 import java.net.URI;
-import java.net.URISyntaxException;
 import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 import java.util.HashSet;
@@ -17,173 +15,9 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
-public class musicApp {
+public class PlaylistMenu {
     private static final String BASE_URL = "http://localhost:8080";
     private static final ObjectMapper JSON = new ObjectMapper();
-    private static  Long userId;
-    public static void main(String[] args) {
-        HttpClient client = HttpClient.newHttpClient();
-        Scanner scanner = new Scanner(System.in);
-
-        while (true) {
-            System.out.println("\n=== Music Command Line Interface ===");
-            System.out.println("1. Login");
-            System.out.println("2. Create Account");
-            System.out.println("3. Exit");
-            System.out.println("Choose an option: ");
-
-            String choice = scanner.nextLine();
-
-            if (choice.equals("1")) {
-                System.out.println("Enter Username:");
-                String username = scanner.nextLine();
-                System.out.println("Enter Password:");
-                String password = scanner.nextLine();
-                try {
-                    boolean loggedIn = login(client, username, password);
-                    System.out.println(loggedIn ? "Login successful!" : "Invalid username or password.");
-                    if (loggedIn) {
-                        mainMenu(scanner);
-                    }
-                } catch (IOException e) {
-                    System.out.println("Login request failed: " + e.getMessage());
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                    return;
-                }
-            } else if (choice.equals("3")) {
-                break;
-            } else if (choice.equals("2")) {
-                System.out.println("\n=== Create Account ===");
-
-                System.out.print("Enter your first name:");
-                String firstName = scanner.nextLine();
-
-                System.out.print("Enter your Last name:");
-                String lastName = scanner.nextLine();
-
-                System.out.print("Choose a username: ");
-                String username = scanner.nextLine();
-
-                System.out.print("Enter your email: ");
-                String email = scanner.nextLine();
-
-                System.out.print("Choose a password: ");
-                String password = scanner.nextLine();
-
-                System.out.print("Confirm your password: ");
-                String confirmPassword = scanner.nextLine();
-
-                if (!password.equals(confirmPassword)) {
-                    System.out.println("Passwords do not match. Please try again.");
-                    continue;
-                }
-                createUser(client, firstName, lastName, username, email, password);
-                if (Thread.currentThread().isInterrupted()) {
-                    return;
-                }
-            }
-        }
-    }
-
-    public static boolean login(HttpClient client, String username, String password)
-            throws IOException, InterruptedException {
-        userId = null;
-        String formData = "username=" + URLEncoder.encode(username, StandardCharsets.UTF_8)
-                + "&password=" + URLEncoder.encode(password, StandardCharsets.UTF_8);
-
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/user/login"))
-                .header("Content-Type", "application/x-www-form-urlencoded")
-                .PUT(HttpRequest.BodyPublishers.ofString(formData))
-                .build();
-
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        if (response.statusCode() == 401) {
-            return false;
-        }
-        if (response.statusCode() != 200) {
-            throw new IOException("Server returned HTTP " + response.statusCode());
-        }
-
-        String body = response.body().trim();
-        if (body.isEmpty() || body.equals("null")) {
-            return false;
-        }
-
-        try {
-            JsonNode user = JSON.readTree(body);
-            JsonNode id = user.get("userId");
-            if (id == null || !id.isIntegralNumber() || !id.canConvertToLong()) {
-                throw new IOException("Login response did not contain a valid userId");
-            }
-            userId = id.longValue();
-        } catch (JacksonException e) {
-            throw new IOException("Login response contained invalid JSON", e);
-        }
-        return true;
-    }
-
-    public static void createUser(HttpClient client, String firstName, String lastName, String username, String email,
-            String password) {
-        String today = LocalDate.now().toString();
-        String json = """
-                {
-                  "firstName": "%s",
-                  "lastName": "%s",
-                  "username": "%s",
-                  "email": "%s",
-                  "userPassword": "%s",
-                  "createDate": "%s",
-                  "lastAccessDate": "%s"
-                }
-                """.formatted(firstName, lastName, username, email, password, today, today);
-
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/user"))
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(json))
-                .build();
-
-        try {
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            if (response.statusCode() == 200 || response.statusCode() == 201) {
-                System.out.println("Account created successfully!");
-            } else {
-                System.out.println(
-                        "Could not create account. HTTP " + response.statusCode());
-            }
-        } catch (IOException e) {
-            System.out.println("Request failed: " + e.getMessage());
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            return;
-        }
-    }
-
-    public static void mainMenu(Scanner scanner) {
-        while (!Thread.currentThread().isInterrupted()) {
-            System.out.println("\n=== Main menu===");
-            System.out.println("1.Search songs");
-            System.out.println("2.Collections");
-            System.out.println("3.Users");
-            System.out.println("4.Quit");
-
-            String choice = scanner.nextLine();
-            switch (choice) {
-                case "1":
-                    break;
-                case "2":
-                    collections(scanner);
-                    break;
-                case "3":
-                    followUsers(scanner);
-                    break;
-                case "4":
-                    return;
-            }
-        }
-    }
 
     public static void collections(Scanner scanner){
         System.out.println("\n=== playlists ===");
@@ -268,7 +102,7 @@ public class musicApp {
             String body = JSON.writeValueAsString(Map.of(
                     "playlistId", playlistId,
                     "playlistName", name,
-                    "userId", userId));
+                    "userId", AuthService.getUserId()));
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(BASE_URL + "/playlist"))
                     .header("Content-Type", "application/json")
@@ -291,7 +125,7 @@ public class musicApp {
     }
 
     public static void  getPlaylist(Scanner scanner){
-        if (userId == null) {
+        if (AuthService.getUserId() == null) {
             System.out.println("Please log in to view your playlists.");
             return;
         }
@@ -451,7 +285,7 @@ public class musicApp {
     private static void playSong(HttpClient client, JsonNode song) throws IOException, InterruptedException {
         long songId = song.path("songId").longValue();
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/user/song/add/" + userId + "/" + songId))
+                .uri(URI.create(BASE_URL + "/user/song/add/" + AuthService.getUserId() + "/" + songId))
                 .POST(HttpRequest.BodyPublishers.noBody())
                 .build();
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
@@ -552,7 +386,7 @@ public class musicApp {
 
     private static JsonNode getUserPlaylists(HttpClient client) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/user/playlist/" + userId))
+                .uri(URI.create(BASE_URL + "/user/playlist/" + AuthService.getUserId()))
                 .GET()
                 .build();
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
@@ -594,7 +428,7 @@ public class musicApp {
 
         String encodedName = URLEncoder.encode(name, StandardCharsets.UTF_8).replace("+", "%20");
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/playlist/" + userId + "/" + encodedName))
+                .uri(URI.create(BASE_URL + "/playlist/" + AuthService.getUserId() + "/" + encodedName))
                 .POST(HttpRequest.BodyPublishers.noBody())
                 .build();
 
@@ -617,122 +451,6 @@ public class musicApp {
             Thread.currentThread().interrupt();
         }
     }
-
-    public static void followUsers(Scanner scanner){
-        if (userId == null) {
-            System.out.println("Please log in before following a user.");
-            return;
-        }
-
-        System.out.println("Enter a user email to follow:");
-        String email = scanner.nextLine().trim();
-        if (email.isEmpty()) {
-            System.out.println("Please enter an email address.");
-            return;
-        }
-
-        String encodedEmail = URLEncoder.encode(email, StandardCharsets.UTF_8).replace("+", "%20");
-        HttpRequest findUserRequest = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + "/user/email/" + encodedEmail))
-                .GET()
-                .build();
-
-        try {
-            HttpClient client = HttpClient.newHttpClient();
-            HttpResponse<String> findUserResponse = client.send(
-                    findUserRequest, HttpResponse.BodyHandlers.ofString());
-
-            if (findUserResponse.statusCode() == 404
-                    || findUserResponse.body().isBlank()
-                    || findUserResponse.body().trim().equals("null")) {
-                System.out.println("No user was found with that email.");
-                return;
-            }
-            if (findUserResponse.statusCode() != 200) {
-                System.out.println("Could not find user. HTTP " + findUserResponse.statusCode());
-                return;
-            }
-
-            JsonNode user = JSON.readTree(findUserResponse.body());
-            JsonNode followedIdNode = user.get("userId");
-            if (followedIdNode == null || !followedIdNode.canConvertToLong()) {
-                System.out.println("The server returned an invalid user.");
-                return;
-            }
-
-            long followedId = followedIdNode.longValue();
-            if (followedId == userId) {
-                System.out.println("You cannot follow yourself.");
-                return;
-            }
-
-            HttpRequest followRequest = HttpRequest.newBuilder()
-                    .uri(URI.create(BASE_URL + "/user/user/add/" + followedId + "/" + userId))
-                    .POST(HttpRequest.BodyPublishers.noBody())
-                    .build();
-            HttpResponse<String> followResponse = client.send(
-                    followRequest, HttpResponse.BodyHandlers.ofString());
-
-            if (followResponse.statusCode() == 200 || followResponse.statusCode() == 201) {
-                String username = user.path("username").asString(email);
-                System.out.println("You are now following " + username + ".");
-            } else {
-                System.out.println("Could not follow user. HTTP " + followResponse.statusCode());
-            }
-        } catch (JacksonException e) {
-            System.out.println("Could not read the user response.");
-        } catch (IOException e) {
-            System.out.println("Follow user request failed: " + e.getMessage());
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public static void displaySearch(HttpClient client, Scanner in){
-
-        String searchType;
-        String searchInfo;
-        String sortType;
-        String sortOrder;
-        String input = in.nextLine("Search by?\n1.Song\n2.Artist\n3.Album\n4.Genre\n Else.Back");
-        switch (input) {
-            case "1":
-                searchType = "song";
-                System.out.print("Enter Song name: ");
-                break;
-            case "2":
-                searchType = "artist";
-                System.out.print("Enter Artist name: ");
-                break;
-            case "3":
-                searchType = "album";
-                System.out.print("Enter Album name: ");
-                break;
-            case "4":
-                searchType = "genre";
-                System.out.print("Enter Genre name");
-            default:
-                return;
-        }
-
-        searchInfo = in.nextLine();
-
-
-
-        HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create(BASE_URL + "/song/fullinfo?searchType=Song&searchKeyword=&sortBy=default&sortDirection=ASC"))
-            .GET()
-            .build();
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        if(response.statusCode != 200){
-            throw new IOException("Server returned HTTP " + response.statusCode()
-                    + " while seacrhing info of songs" + songId);
-        }
-    }
-
-
-
-
 
     public void playSong(Scanner scanner) {
 

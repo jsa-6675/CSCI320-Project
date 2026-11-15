@@ -29,7 +29,12 @@
                 <version>3.15.0</version>
                 <configuration>
                     <includes>
-                        <include>musicApp.java</include>
+                        <include>MusicApp.java</include>
+                        <include>AuthService.java</include>
+                        <include>AppMenu.java</include>
+                        <include>PlaylistMenu.java</include>
+                        <include>UserMenu.java</include>
+                        <include>SearchMenu.java</include>
                     </includes>
                 </configuration>
             </plugin>
@@ -38,7 +43,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.6.3</version>
                 <configuration>
-                    <mainClass>musicApp</mainClass>
+                    <mainClass>MusicApp</mainClass>
                 </configuration>
             </plugin>
         </plugins>
