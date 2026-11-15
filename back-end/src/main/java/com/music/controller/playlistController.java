@@ -1,4 +1,5 @@
 package com.music.controller;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,21 +10,21 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import com.music.service.playlistService;
+import com.music.service.PlaylistService;
 import java.util.List;
 import com.music.entity.Playlist;
 import com.music.entity.Song;
-import com.music.service.userService;
+import com.music.service.UserService;
 
 
 @RestController 
 @RequestMapping("/playlist")
-public class playlistController{
-    private final playlistService playlistService;
+public class PlaylistController{
+    private final PlaylistService playlistService;
 
 
     @Autowired
-    public playlistController(playlistService playlistService, userService userService){
+    public PlaylistController(PlaylistService playlistService, UserService userService){
         this.playlistService = playlistService;
     }
 

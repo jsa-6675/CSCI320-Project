@@ -21,10 +21,14 @@ use a fresh terminal if you previously set database variables in PowerShell.
 Open 2 terminals and `cd .\back-end\` into both. Then run the following commands
 
 #### First Terminal
+```powershell
 ssh -N -L 5433:127.0.0.1:5432 [rit username]@starbug.cs.rit.edu
+```
 
 #### Second Terminal
+```powershell
 mvn spring-boot:run
+```
 
 #### Command-line frontend
 

@@ -19,17 +19,16 @@ import com.music.entity.FullSongInfo;
 import com.music.entity.Genre;
 import com.music.entity.Playlist;
 import com.music.entity.Song;
-import com.music.service.songService;
-import org.springframework.web.bind.annotation.RequestParam;
+import com.music.service.SongService;
 
 
 @RestController
 @RequestMapping("/song")
-public class songController {
-    private final songService SongService;
+public class SongController {
+    private final SongService SongService;
 
     @Autowired
-    public songController(songService SongService) {
+    public SongController(SongService SongService) {
         this.SongService = SongService;
     }
 

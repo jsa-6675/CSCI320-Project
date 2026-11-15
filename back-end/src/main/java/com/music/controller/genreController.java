@@ -16,15 +16,15 @@ import org.springframework.web.bind.annotation.RestController;
 import com.music.entity.Album;
 import com.music.entity.Genre;
 import com.music.entity.Song;
-import com.music.service.genreService;
+import com.music.service.GenreService;
 
 @RestController 
 @RequestMapping("/genre")
-public class genreController {
-    private final genreService genreService;
+public class GenreController {
+    private final GenreService genreService;
 
     @Autowired 
-    public genreController(genreService genreService){
+    public GenreController(GenreService genreService){
         this.genreService = genreService;
     }
 

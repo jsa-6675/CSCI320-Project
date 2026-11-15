@@ -18,17 +18,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.music.entity.Album;
 import com.music.entity.Artist;
 import com.music.entity.Song;
-import com.music.service.artistService;
+import com.music.service.ArtistService;
 
 
 
 @RestController
 @RequestMapping (path = "/artist")
-public class artistController {
-    private final artistService artistService;
+public class ArtistController {
+    private final ArtistService artistService;
     
     @Autowired
-    public artistController(artistService artistService) {
+    public ArtistController(ArtistService artistService) {
         this.artistService = artistService;
     }
 

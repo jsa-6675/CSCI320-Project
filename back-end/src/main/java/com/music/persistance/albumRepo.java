@@ -13,7 +13,7 @@ import com.music.entity.Genre;
 import com.music.entity.Song;
 
 @Repository
-public interface albumRepo extends JpaRepository<Album, Long>{
+public interface AlbumRepo extends JpaRepository<Album, Long>{
 
     @Query("SELECT a FROM Album a WHERE a.albumId = ?1")
     Album findAlbumById(long id);

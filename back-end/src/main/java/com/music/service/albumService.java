@@ -10,23 +10,23 @@ import com.music.entity.Album;
 import com.music.entity.Artist;
 import com.music.entity.Genre;
 import com.music.entity.Song;
-import com.music.persistance.albumRepo;
-import com.music.persistance.artistRepo;
-import com.music.persistance.genreRepo;
-import com.music.persistance.songRepo;
+import com.music.persistance.AlbumRepo;
+import com.music.persistance.ArtistRepo;
+import com.music.persistance.GenreRepo;
+import com.music.persistance.SongRepo;
 
 import jakarta.transaction.Transactional;
 
 @Service 
-public class albumService {
+public class AlbumService {
     
-    private final albumRepo albumRepo;
-    private final genreRepo genreRepo;
-    private final songRepo songRepo;
-    private final artistRepo artistRepo;
+    private final AlbumRepo albumRepo;
+    private final GenreRepo genreRepo;
+    private final SongRepo songRepo;
+    private final ArtistRepo artistRepo;
 
     @Autowired 
-    public albumService(albumRepo albumRepo, genreRepo genreRepo, songRepo songRepo, artistRepo artistRepo){
+    public AlbumService(AlbumRepo albumRepo, GenreRepo genreRepo, SongRepo songRepo, ArtistRepo artistRepo){
         this.albumRepo = albumRepo;
         this.genreRepo = genreRepo;
         this.songRepo = songRepo;
