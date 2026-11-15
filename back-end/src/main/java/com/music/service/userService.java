@@ -1,28 +1,20 @@
 package com.music.service;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 
-import com.music.persistance.songRepo;
-import com.music.entity.User;
-import com.music.persistance.userRepo;
-
-import jakarta.transaction.Transactional;
-
-import com.music.entity.Genre;
 import com.music.entity.ListensTo;
 import com.music.entity.Playlist;
 import com.music.entity.Rates;
 import com.music.entity.Song;
 import com.music.entity.User;
+import com.music.persistance.songRepo;
+import com.music.persistance.userRepo;
 
-import java.time.LocalDate;
-import java.util.List;
-import java.util.Optional;
-
-import java.time.LocalDate;
+import jakarta.transaction.Transactional;
 @Service 
 public class userService {
     private final userRepo userRepo;
@@ -68,6 +60,8 @@ public class userService {
         return userRepo.save(user);
     }
 
+    // Follows
+
     public List<User> getUsersFollowingUser(Long id){
         if(userRepo.findById(id).isEmpty()){
             throw new IllegalStateException("user not found: "+ id);
@@ -100,6 +94,24 @@ public class userService {
         }
         userRepo.deleteFollower(followedId, followerId);
         return follower.get();
+    }
+
+    public int getNumberOfFollowers(Long followedId){
+        Optional<User> followed = userRepo.findById(followedId);
+        if (followed.isEmpty()){
+            throw new IllegalStateException("user not found: "+ followedId);
+        }
+        int amount = userRepo.getNumberOfFollowers(followedId);
+        return amount;
+    }
+
+    public int getNumberOfFollowing(Long followerId){
+        Optional<User> follower = userRepo.findById(followerId);
+        if (follower.isEmpty()){
+            throw new IllegalStateException("user not found: "+ followerId);
+        }
+        int amount = userRepo.getNumberOfFollowing(followerId);
+        return amount;
     }
 
     public List<ListensTo> getListenedSongs(Long id){
