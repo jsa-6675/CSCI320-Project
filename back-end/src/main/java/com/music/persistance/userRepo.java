@@ -93,5 +93,9 @@ public interface userRepo extends JpaRepository<User, Long>{
     @Query(value = "SELECT p.* FROM Playlist p WHERE p.userId = ?1 ORDER BY p.playlistName ASC", nativeQuery = true)
     List<Playlist> findPlaylistsOfuser(long userId);
     
+    //Hash all user passwords in the database
+    @Modifying
+    @Query(value = "UPDATE appuser SET userpassword = :hashedPassword WHERE userid = :userId", nativeQuery = true)
+    void updateUserPassword(@Param("userId") Long userId, @Param("hashedPassword") String hashedPassword);
 }
     

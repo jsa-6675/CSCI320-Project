@@ -211,4 +211,17 @@ public class userService {
         }
         return userRepo.findPlaylistsOfuser(id);
     }
+
+    @Transactional
+    public void hasExisitngPasswords(){
+        for (User user : userRepo.findAll()) {
+            String password = user.getUserPassword();
+            if (password == null ||
+                    password.matches("\\$2[aby]\\$\\d{2}\\$[./A-Za-z0-9]{53}")) {
+                continue;
+            }
+
+            userRepo.updateUserPassword(user.getUserId(), User.hashPassword(password));
+        }
+    }
 }
