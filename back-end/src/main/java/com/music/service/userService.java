@@ -195,7 +195,7 @@ public class userService {
 
         User user = userRepo.findUserByUsername(username);
 
-        if (user == null || !password.equals(user.getUserPassword())) {
+        if (user == null || !User.checkPassword(password, user.getUserPassword())) {
             throw new IllegalStateException("user not found for this Username" + username);
         }
 
