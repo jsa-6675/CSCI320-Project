@@ -12,6 +12,7 @@ import com.music.persistance.userRepo;
 
 import jakarta.transaction.Transactional;
 
+import com.music.entity.Artist;
 import com.music.entity.ListensTo;
 import com.music.entity.Playlist;
 import com.music.entity.Rates;
@@ -232,5 +233,12 @@ public class userService {
             userRepo.updateUserPassword(user.getUserId(), hashedPassword);
     
         }
+    }
+
+    public List<Artist> getTop10Artists(long id){
+        if(userRepo.findById(id).isEmpty()){
+            throw new IllegalStateException("user not found: "+ id);
+        }
+        return userRepo.getTop10Artists(id);
     }
 }
