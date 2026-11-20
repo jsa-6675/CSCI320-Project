@@ -234,6 +234,13 @@ public class userService {
         return userRepo.getTop10Artists(id);
     }
 
+    public List<Song> getTop50SongsOfFollowers(long id){
+        if(userRepo.findById(id).isEmpty()){
+            throw new IllegalStateException("user not found: "+ id);
+        }
+        return userRepo.getTop50SongsOfFollowers(id);
+    }
+
 
     public List<Song> getReccomendedSongs(long id){
         if(userRepo.findById(id).isEmpty()){
