@@ -143,6 +143,11 @@ public class userController {
         return userService.getPlaylistsByUser(id);
     }
 
+    @PostMapping("/hashpasswords")
+    public void hashExistingPasswords() {
+        userService.hasExisitngPasswords();
+    }
+
     // Top 10 Artists of User
     @GetMapping("/top-artists/{id}")    
     public List<Artist> getTop10Artists(@PathVariable ("id") long id){
