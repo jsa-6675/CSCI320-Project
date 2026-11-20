@@ -152,6 +152,12 @@ public class userController {
         return userService.getTop10Artists(id);
     }
 
+    // Top 50 Songs of Followers
+    @GetMapping("/top-artists/{id}")    
+    public List<Song> getTop50SongsOfFollowers(@PathVariable ("id") long id){
+        return userService.getTop50SongsOfFollowers(id);
+    }
+
     // recomended songs
     @GetMapping("/recomended/{id}")
     public List<Song> getRecomendedSongs(@PathVariable ("id") long id){
