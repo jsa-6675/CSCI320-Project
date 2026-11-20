@@ -71,7 +71,8 @@ public class AppMenu {
             System.out.println("1.Search songs");
             System.out.println("2.Collections");
             System.out.println("3.Users");
-            System.out.println("4.Quit");
+            System.out.println("4.Recommendations");
+            System.out.println("5.Quit");
 
             String choice = scanner.nextLine();
             switch (choice) {
@@ -85,6 +86,9 @@ public class AppMenu {
                     UserMenu.users(scanner);
                     break;
                 case "4":
+                    
+                    break;
+                case "5":
                     return;
             }
         }

@@ -9,6 +9,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import com.music.service.userService;
+
 import jakarta.persistence.PrePersist;
 
 @Entity
@@ -51,7 +59,7 @@ public class User{
         this.username = username;
         this.lastAccessDate = lastAccessDate;
         this.createDate = createDate;
-        this.userPassword = userPassword;
+        this.userPassword = hashPassword(userPassword);
         this.email = email;
     }
 
@@ -62,7 +70,7 @@ public class User{
         this.username = username;
         this.lastAccessDate = LocalDate.now();
         this.createDate = LocalDate.now();
-        this.userPassword = userPassword;
+        this.userPassword = hashPassword(userPassword);
         this.email = email;
     }
 
@@ -134,10 +142,22 @@ public class User{
     }
 
     public void setUserPassword(String userPassword) {
-        this.userPassword = userPassword;
+        this.userPassword = hashPassword(userPassword);
     }
 
     public void setEmail(String email) {
         this.email = email;
     }
+
+    static BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(10);
+    public static String hashPassword(String password) {
+        return encoder.encode(password);
+    }
+
+    public static boolean checkPassword(String password, String hashedPassword) {
+        return encoder.matches(password, hashedPassword);
+    }
+
+    
+
 }

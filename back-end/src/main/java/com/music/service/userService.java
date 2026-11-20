@@ -12,6 +12,7 @@ import com.music.persistance.userRepo;
 
 import jakarta.transaction.Transactional;
 
+import com.music.entity.Artist;
 import com.music.entity.ListensTo;
 import com.music.entity.Playlist;
 import com.music.entity.Rates;
@@ -203,7 +204,7 @@ public class userService {
 
         User user = userRepo.findUserByUsername(username);
 
-        if (user == null || !password.equals(user.getUserPassword())) {
+        if (user == null || !User.checkPassword(password, user.getUserPassword())) {
             throw new IllegalStateException("user not found for this Username" + username);
         }
 
@@ -218,5 +219,26 @@ public class userService {
             throw new IllegalStateException("user not found: "+ id);
         }
         return userRepo.findPlaylistsOfuser(id);
+    }
+
+    @Transactional
+    public void hasExisitngPasswords(){
+        List<User> users = userRepo.findAll();
+        for (User user : users) {
+            String password = user.getUserPassword();
+            if (password == null || password.matches("\\$2[aby]\\$\\d{2}\\$[./A-Za-z0-9]{53}")) {
+                continue;
+            }
+            String hashedPassword = User.hashPassword(password);
+            userRepo.updateUserPassword(user.getUserId(), hashedPassword);
+    
+        }
+    }
+
+    public List<Artist> getTop10Artists(long id){
+        if(userRepo.findById(id).isEmpty()){
+            throw new IllegalStateException("user not found: "+ id);
+        }
+        return userRepo.getTop10Artists(id);
     }
 }

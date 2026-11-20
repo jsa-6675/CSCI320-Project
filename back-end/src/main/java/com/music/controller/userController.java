@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.music.entity.Artist;
 import com.music.entity.ListensTo;
 import com.music.entity.Playlist;
 import com.music.entity.Rates;
@@ -140,6 +141,17 @@ public class userController {
     @GetMapping("/playlist/{id}")
     public List<Playlist> getUserPlaylists(@PathVariable ("id") long id){
         return userService.getPlaylistsByUser(id);
+    }
+
+    @PostMapping("/hashpasswords")
+    public void hashExistingPasswords() {
+        userService.hasExisitngPasswords();
+    }
+
+    // Top 10 Artists of User
+    @GetMapping("/top-artists/{id}")    
+    public List<Artist> getTop10Artists(@PathVariable ("id") long id){
+        return userService.getTop10Artists(id);
     }
 }
 
