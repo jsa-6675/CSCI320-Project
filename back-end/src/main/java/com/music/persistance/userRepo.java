@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import com.music.entity.Artist;
 import com.music.entity.ListensTo;
 import com.music.entity.Playlist;
 import com.music.entity.Rates;
@@ -111,5 +112,27 @@ public interface userRepo extends JpaRepository<User, Long>{
         limit 10
         """, nativeQuery = true)
     List<Song> getRecomendedSongs(long userId);
+
+    //Hash all user passwords in the database
+    @Modifying
+    @Query(value = "UPDATE appuser SET userpassword = :hashedPassword WHERE userid = :userId", nativeQuery = true)
+    void updateUserPassword(@Param("userId") Long userId, @Param("hashedPassword") String hashedPassword);
+    
+    
+    @Query(value = """
+        SELECT a.*
+        FROM Artist a
+                JOIN (
+            SELECT cs.artistid, COUNT(*) AS listen_count
+            FROM CreateSong cs
+                    JOIN Song s ON s.songid = cs.songid
+                    JOIN ListensTo l ON l.songid = s.songid
+            WHERE l.userid = ?1
+            GROUP BY cs.artistid
+        ) artist_listens ON artist_listens.artistid = a.artistid
+        ORDER BY artist_listens.listen_count DESC
+        LIMIT 10;
+        """, nativeQuery = true)
+    List<Artist> getTop10Artists(long userId);
 }
     

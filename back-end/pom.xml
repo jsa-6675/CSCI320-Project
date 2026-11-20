@@ -30,6 +30,11 @@
         <artifactId>jsch</artifactId>
         <version>2.28.0</version>
     </dependency>
+    <!-- Spring Security -->
+    <dependency>
+        <groupId>org.springframework.security</groupId>
+        <artifactId>spring-security-crypto</artifactId>
+    </dependency>
 
 </dependencies>
 	<groupId>com.music</groupId>

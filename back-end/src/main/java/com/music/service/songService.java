@@ -234,4 +234,10 @@ public class songService {
 
         return songRepo.getFullInfo(searchType, searchKeyword, sortBy, sortDirection);
     }
+    
+    // get ppopular songs
+
+    public List<Song> getPopularSongs(){
+        return songRepo.getPopularSongs();
+    }
 }
