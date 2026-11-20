@@ -20,7 +20,8 @@ public class UserMenu {
             System.out.println("1. Search users by email");
             System.out.println("2. Follow a user");
             System.out.println("3. Unfollow a user");
-            System.out.println("4. Back");
+            System.out.println("4. User profile");
+            System.out.println("5. Back");
 
             switch (scanner.nextLine().trim()) {
                 case "1":
@@ -33,6 +34,9 @@ public class UserMenu {
                     unfollowUser(scanner);
                     break;
                 case "4":
+                    viewUserProfile(scanner);
+                    break;
+                case "5":
                     return;
                 default:
                     System.out.println("Please choose an option from the list.");
@@ -232,5 +236,90 @@ public class UserMenu {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
+    }
+
+    public static int getNumberOfPlaylists(long userId){
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + "/user/playlist/" + userId))
+                .GET()
+                .build();
+
+        try {
+            HttpClient client = HttpClient.newHttpClient();
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() != 200) {
+                System.out.println("Could not retrieve playlists. HTTP " + response.statusCode());
+                return -1;
+            }
+
+            JsonNode playlists = JSON.readTree(response.body());
+            return playlists.size();
+        } catch (JacksonException e) {
+            System.out.println("Could not read the playlists response.");
+        } catch (IOException e) {
+            System.out.println("Get playlists request failed: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        return -1;
+    }
+
+    public static int getNumberOfFollowers(long userId){
+        HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(BASE_URL + "/user/followers/" + userId))
+                    .GET()
+                    .build();
+
+        try {
+            HttpClient client =  HttpClient.newHttpClient();
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            if(response.statusCode() != 200){
+                System.out.println("Could not retrieve followers. HTTP " + response.statusCode());
+                return -1;
+            } 
+              JsonNode followers = JSON.readTree(response.body());
+              return followers.intValue();
+        } catch (JacksonException e) {
+            System.out.println("Could not read the followers response.");
+        } catch (IOException e) {
+            System.out.println("Get followers request failed: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        return -1;
+    }
+
+    public static int getNumberOfFollowing(long userId){
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + "/user/follows/" + userId))
+                .GET()
+                .build();
+        try {
+            HttpClient client = HttpClient.newHttpClient();
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            if(response.statusCode() != 200){
+                System.out.println("Could not retrieve following. HTTP " + response.statusCode());
+                return -1;
+            } 
+            JsonNode following = JSON.readTree(response.body());
+            return following.intValue();
+        } catch (JacksonException e) {
+            System.out.println("Could not read the following response.");
+        } catch (IOException e) {
+            System.out.println("Get following request failed: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        return -1;
+    }
+    public static void viewUserProfile(Scanner scanner){
+        if(AuthService.getUserId() == null) {
+            System.out.println("Please log in to view your profile.");
+            return;
+        }
+        System.out.println("=== User Profile ===");
+        System.out.println("Number of Playlists: " + getNumberOfPlaylists(AuthService.getUserId()));
+        System.out.println("Number of Followers: " + getNumberOfFollowers(AuthService.getUserId()));
+        System.out.println("Number of Following: " + getNumberOfFollowing(AuthService.getUserId()));
     }
 }
