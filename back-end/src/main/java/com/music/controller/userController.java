@@ -141,6 +141,11 @@ public class userController {
     public List<Playlist> getUserPlaylists(@PathVariable ("id") long id){
         return userService.getPlaylistsByUser(id);
     }
+
+    @PostMapping("/hashpasswords")
+    public void hashExistingPasswords() {
+        userService.hasExisitngPasswords();
+    }
 }
 
  
