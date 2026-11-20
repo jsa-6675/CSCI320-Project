@@ -86,7 +86,7 @@ public class AppMenu {
                     UserMenu.users(scanner);
                     break;
                 case "4":
-                    
+                    RecMenu.recMenu(scanner);
                     break;
                 case "5":
                     return;
