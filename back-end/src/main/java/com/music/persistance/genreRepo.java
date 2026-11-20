@@ -50,4 +50,17 @@ public interface genreRepo extends JpaRepository<Genre,Long>{
     @Modifying 
     @Query(value = "DELETE FROM AlbumHasGenre ag WHERE ag.genreId = ?1 AND ag.albumId = ?2", nativeQuery=true)
     void deleteAlbumFromGenre(long genreId, long albumId);
+
+    @Modifying 
+    @Query(value="""
+        SELECT g.*
+        FROM Genre g
+        INNER JOIN songhasgenre shg ON g.genreid = shg.genreid
+        INNER JOIN listensto lt ON lt.songid = shg.songid
+        WHERE EXTRACT(MONTH FROM lt.listendate) = EXTRACT(MONTH FROM CURRENT_DATE)
+        GROUP BY g.genreid
+        ORDER BY COUNT(lt.songid) DESC
+        LIMIT 10
+        """, nativeQuery=true)
+    List<Genre> getPopularGenres();
 }

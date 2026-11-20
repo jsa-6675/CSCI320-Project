@@ -95,4 +95,9 @@ public class genreController {
         return genreService.removeAlbumFromGenre(genreId, albumId);
     }
 
+    @GetMapping("/popular")
+    public List<Genre> getPopularGenres(){
+        return genreService.getPopularGenre();
+    }
+
 }
