@@ -15,11 +15,11 @@ public class RecMenu {
 
     public static void recMenu(Scanner scanner){
         System.out.println("\n=== Recommendations Menu ===");
-        System.out.println("1. Get Top 10 Artists");
-        System.out.println("2. Get Top 50 Songs");
+        System.out.println("1. Get Your Top 10 Artists");
+        System.out.println("2. Get Top 50 most popular songs");
         System.out.println("3. Get Top 50 Songs from people you follow");
-        System.out.println("4. Top 5 Genres");
-        System.out.println("5. Song Recommendations");
+        System.out.println("4. Top 5 Genres of the month");
+        System.out.println("5. Personalized Song Recommendations");
         System.out.println("0. Back");
 
         String choice = scanner.nextLine();
