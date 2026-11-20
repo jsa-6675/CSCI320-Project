@@ -95,8 +95,8 @@ public interface userRepo extends JpaRepository<User, Long>{
     List<Playlist> findPlaylistsOfuser(long userId);
  
     // Reccomend songs
-    @Query (value = """
-        SELECT s
+    @Query(value = """
+        SELECT s.*
         from songhasgenre oshg
         LEFT JOIN Song s on oshg.songid = s.songid
         LEFT join rates r on s.songid = r.songid
