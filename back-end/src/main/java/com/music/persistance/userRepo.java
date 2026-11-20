@@ -122,17 +122,32 @@ public interface userRepo extends JpaRepository<User, Long>{
     @Query(value = """
         SELECT a.*
         FROM Artist a
-                JOIN (
+        JOIN (
             SELECT cs.artistid, COUNT(*) AS listen_count
             FROM CreateSong cs
-                    JOIN Song s ON s.songid = cs.songid
-                    JOIN ListensTo l ON l.songid = s.songid
+            JOIN Song s ON s.songid = cs.songid
+            JOIN ListensTo l ON l.songid = s.songid
             WHERE l.userid = ?1
             GROUP BY cs.artistid
         ) artist_listens ON artist_listens.artistid = a.artistid
         ORDER BY artist_listens.listen_count DESC
-        LIMIT 10;
+        LIMIT 10
         """, nativeQuery = true)
     List<Artist> getTop10Artists(long userId);
+
+    @Query(value = """
+        SELECT s.*
+        FROM Song s
+        JOIN (
+            SELECT l.songid, COUNT(*) AS listen_count
+            FROM ListensTo l
+            JOIN Follows f ON f.followedid = l.userid
+            WHERE f.followerid = ?1
+            GROUP BY l.songid
+        ) song_listens ON song_listens.songid = s.songid
+        ORDER BY song_listens.listen_count DESC
+        LIMIT 50
+        """, nativeQuery = true)
+    List<Song> getTop50SongsOfFollowers(long userId);
 }
     
