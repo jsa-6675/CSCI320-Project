@@ -59,7 +59,7 @@ public class User{
         this.username = username;
         this.lastAccessDate = lastAccessDate;
         this.createDate = createDate;
-        this.userPassword = userPassword;
+        this.userPassword = hashPassword(userPassword);
         this.email = email;
     }
 
