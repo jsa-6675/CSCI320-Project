@@ -153,7 +153,7 @@ public class userController {
     }
 
     // Top 50 Songs of Followers
-    @GetMapping("/top-artists/{id}")    
+    @GetMapping("/top-follower-songs/{id}")    
     public List<Song> getTop50SongsOfFollowers(@PathVariable ("id") long id){
         return userService.getTop50SongsOfFollowers(id);
     }
