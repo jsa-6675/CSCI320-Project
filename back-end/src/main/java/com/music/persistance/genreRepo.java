@@ -60,7 +60,7 @@ public interface genreRepo extends JpaRepository<Genre,Long>{
         WHERE EXTRACT(MONTH FROM lt.listendate) = EXTRACT(MONTH FROM CURRENT_DATE)
         GROUP BY g.genreid
         ORDER BY COUNT(lt.songid) DESC
-        LIMIT 10
+        LIMIT 5
         """, nativeQuery=true)
     List<Genre> getPopularGenres();
 }
