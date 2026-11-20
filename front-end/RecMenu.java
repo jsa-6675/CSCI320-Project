@@ -81,8 +81,10 @@ public class RecMenu {
                 return;
             }
             System.out.println("\nTop 10 Artists:");
+            int i = 1;
             for (JsonNode artist : artists) {
-                System.out.println(artist.path("artistName").asString("Unknown artist"));
+                System.out.println(i + ". "+ artist.path("artistName").asString("Unknown artist"));
+                i++;
             }
         } catch (JacksonException e) {
             System.out.println("Could not read the top artists response.");
@@ -123,8 +125,10 @@ public class RecMenu {
                 return;
             }
             System.out.println("\nTop 50 Songs:");
+            int i = 1;
             for (JsonNode song : songs) {
-                System.out.println(song.path("songName").asString("Unknown song"));
+                System.out.println(i + ". " + song.path("songName").asString("Unknown song"));
+                i++;
             }
         } catch (JacksonException e) {
             System.out.println("Could not read the top songs response.");
@@ -164,8 +168,10 @@ public class RecMenu {
                 return;
             }
             System.out.println("\nTop 5 Genres:");
+            int i = 1;
             for (JsonNode genre : genres) {
-                System.out.println(genre.path("genreName").asString("Unknown genre"));
+                System.out.println(i + ". " + genre.path("genreName").asString("Unknown genre"));
+                i++;
             }
         } catch (JacksonException e) {
             System.out.println("Could not read the top genres response.");
@@ -259,8 +265,10 @@ public class RecMenu {
                 return;
             }
             System.out.println("\nTop 50 Songs of Followers:");
+            int i = 1;
             for (JsonNode song : songs) {
-                System.out.println(song.path("songName").asString("Unknown song"));
+                System.out.println(i + ". " + song.path("songName").asString("Unknown song"));
+                i++;
             }
         } catch (JacksonException e) {
             System.out.println("Could not read the top songs of followers response.");
