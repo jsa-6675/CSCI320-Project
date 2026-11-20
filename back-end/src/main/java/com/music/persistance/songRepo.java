@@ -13,7 +13,6 @@ import com.music.entity.Artist;
 import com.music.entity.FullSongInfo;
 import com.music.entity.Genre;
 import com.music.entity.Playlist;
-import com.music.entity.Rates;
 import com.music.entity.Song;
 
 @Repository
@@ -135,4 +134,14 @@ public interface songRepo extends JpaRepository<Song, Long> {
         CASE WHEN LOWER(?3) = 'releasedate' AND UPPER(?4) = 'DESC' THEN s.songReleaseDate END DESC
     """, nativeQuery = true)
     List<FullSongInfo> getFullInfo(String searchType, String searchKeyword, String sortBy, String sortDirection);
+
+    @Query(value="""
+        SELECT distinct song.*, count(listensto.songid) AS listenCount
+        FROM song LEFT JOIN listensto ON song.songid = listensto.songid
+        where listensto.listendate > (CURRENT_DATE - INTERVAL '30 days')
+        group by song.songid, song.songname, song.length, song.songreleasedate, listensto.userid, listensto.songid, listensto.listendate 
+        order by listenCount DESC
+        LIMIT 50
+    """, nativeQuery=true)
+    List<Song> getPopularSongs();
 }

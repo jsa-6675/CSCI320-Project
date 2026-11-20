@@ -6,13 +6,21 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.music.persistance.songRepo;
+import com.music.entity.User;
+import com.music.persistance.userRepo;
+
+import jakarta.transaction.Transactional;
+
 import com.music.entity.ListensTo;
 import com.music.entity.Playlist;
 import com.music.entity.Rates;
 import com.music.entity.Song;
 import com.music.entity.User;
-import com.music.persistance.songRepo;
-import com.music.persistance.userRepo;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
 
 import jakarta.transaction.Transactional;
 @Service 

@@ -15,9 +15,11 @@ import org.springframework.web.bind.annotation.RestController;
 import com.music.entity.ListensTo;
 import com.music.entity.Playlist;
 import com.music.entity.Rates;
+
+import com.music.service.userService;
+
 import com.music.entity.Song;
 import com.music.entity.User;
-import com.music.service.userService;
 
 @RestController 
 @RequestMapping("/user")

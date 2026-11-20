@@ -20,7 +20,6 @@ import com.music.entity.Genre;
 import com.music.entity.Playlist;
 import com.music.entity.Song;
 import com.music.service.songService;
-import org.springframework.web.bind.annotation.RequestParam;
 
 
 @RestController
@@ -146,4 +145,8 @@ public class songController {
         return SongService.getFullInfo(searchType, searchKeyword, sortBy, sortDirection);
     }
     
+    @GetMapping("/popular")
+    public List<Song> getPopularSongs(){
+        return SongService.getPopularSongs();
+    }
 }
