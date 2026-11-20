@@ -142,4 +142,8 @@ public class genreService {
         genreRepo.deleteAlbumFromGenre(genreId, albumId);
         return album.get();
     }
+
+    public List<Genre> getPopularGenre(){
+        return genreRepo.getPopularGenres();
+    }
 }
