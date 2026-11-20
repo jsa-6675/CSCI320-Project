@@ -97,5 +97,7 @@ public interface userRepo extends JpaRepository<User, Long>{
     @Modifying
     @Query(value = "UPDATE appuser SET userpassword = :hashedPassword WHERE userid = :userId", nativeQuery = true)
     void updateUserPassword(@Param("userId") Long userId, @Param("hashedPassword") String hashedPassword);
+    
+    
 }
     

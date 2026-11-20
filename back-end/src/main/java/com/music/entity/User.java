@@ -149,7 +149,7 @@ public class User{
         this.email = email;
     }
 
-    static BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(12);
+    static BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(10);
     public static String hashPassword(String password) {
         return encoder.encode(password);
     }

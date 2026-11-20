@@ -214,14 +214,15 @@ public class userService {
 
     @Transactional
     public void hasExisitngPasswords(){
-        for (User user : userRepo.findAll()) {
+        List<User> users = userRepo.findAll();
+        for (User user : users) {
             String password = user.getUserPassword();
-            if (password == null ||
-                    password.matches("\\$2[aby]\\$\\d{2}\\$[./A-Za-z0-9]{53}")) {
+            if (password == null || password.matches("\\$2[aby]\\$\\d{2}\\$[./A-Za-z0-9]{53}")) {
                 continue;
             }
-
-            userRepo.updateUserPassword(user.getUserId(), User.hashPassword(password));
+            String hashedPassword = User.hashPassword(password);
+            userRepo.updateUserPassword(user.getUserId(), hashedPassword);
+    
         }
     }
 }
