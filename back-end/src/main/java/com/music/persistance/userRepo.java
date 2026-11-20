@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 import com.music.entity.ListensTo;
 import com.music.entity.Playlist;
 import com.music.entity.Rates;
+import com.music.entity.Song;
 import com.music.entity.User;
 
 
@@ -92,6 +93,23 @@ public interface userRepo extends JpaRepository<User, Long>{
     // get all Playlists of a user
     @Query(value = "SELECT p.* FROM Playlist p WHERE p.userId = ?1 ORDER BY p.playlistName ASC", nativeQuery = true)
     List<Playlist> findPlaylistsOfuser(long userId);
-    
+ 
+    // Reccomend songs
+    @Query (value = """
+        SELECT s
+        from songhasgenre oshg
+        LEFT JOIN Song s on oshg.songid = s.songid
+        LEFT join rates r on s.songid = r.songid
+        Left join appuser o on o.userid = r.userid
+        left join follows fr on fr.followedid = o.userid
+        left join appuser u on u.userid = fr.followedid
+        left join rates ur on u.userid = ur.userid
+        left join Song us on us.songid = ur.songid
+        left join songhasgenre ushg on ushg.songid = us.songid
+        where fr.followerid = ?1 and r.rating > 3 and ur.rating > 3 and oshg.genreid = ushg.genreid
+        order by  r.rating desc
+        limit 10
+        """, nativeQuery = true)
+    List<Song> getRecomendedSongs(long userId);
 }
     
